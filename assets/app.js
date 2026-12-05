@@ -245,12 +245,27 @@
 
     var months = Array.from(new Set(shown.map(function (e) { return e.date.slice(0, 7); }))).sort();
     var multiYear = new Set(months.map(function (m) { return m.slice(0, 4); })).size > 1 && months.length > 12;
-    fillSelect('fm', months.map(function (m) {
-      return [m, fmt(m + '-01', multiYear ? { month: 'long', year: 'numeric' } : { month: 'long' })];
-    }));
-    if (months.length > 1 && months.length <= 3) {
-      $('fm').options[0].textContent = months.map(function (m) { return fmt(m + '-01', { month: 'short' }); }).join(' + ');
+    /* Month filter: a dropdown of checkboxes, so several months can be picked at once. None ticked means all. */
+    var monthBox = $('fm'), monthLabel = $('fm-label'), monthBoxes = [];
+    months.forEach(function (m) {
+      var cb = el('input', { type: 'checkbox', value: m });
+      monthBoxes.push(cb);
+      $('fm-list').appendChild(el('label', null, cb, ' ' + fmt(m + '-01', multiYear ? { month: 'long', year: 'numeric' } : { month: 'long' })));
+    });
+    function pickedMonths() {
+      return monthBoxes.filter(function (cb) { return cb.checked; }).map(function (cb) { return cb.value; });
     }
+    function labelMonths() {
+      var p = pickedMonths();
+      monthLabel.textContent = !p.length || p.length === monthBoxes.length ? 'All months'
+        : p.length <= 2 ? p.map(function (m) { return fmt(m + '-01', { month: 'short' }); }).join(', ')
+          : p.length + ' months';
+    }
+    function clearMonths() { monthBoxes.forEach(function (cb) { cb.checked = false; }); labelMonths(); }
+    document.addEventListener('click', function (ev) { if (monthBox.open && !monthBox.contains(ev.target)) monthBox.open = false; });
+    monthBox.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && monthBox.open) { monthBox.open = false; monthBox.querySelector('summary').focus(); }
+    });
 
     /* Date pickers are limited to the days that have listings. */
     if (shown.length) {
@@ -277,7 +292,7 @@
     var noneText = shown.length ? 'No shows match these filters.' : 'No upcoming shows in this snapshot. The listings need a refresh.';
 
     function apply() {
-      var v = $('fv').value, a = $('fa').value, t = $('ft').value, m = $('fm').value,
+      var v = $('fv').value, a = $('fa').value, t = $('ft').value, m = pickedMonths(),
         q = $('fq').value.trim().toLowerCase(), hide = $('fs').checked, n = 0,
         d1 = $('fd1').value, d2 = $('fd2').value;
       if (d1 && d2 && d1 > d2) { var swap = d1; d1 = d2; d2 = swap; }
@@ -286,7 +301,7 @@
         g.rows.forEach(function (r) {
           var e = r._e;
           var ok = (!v || e.venue === v) && (!a || e.area === a) && (!t || e.type === t) &&
-            (!m || e.date.slice(0, 7) === m) && (!d1 || e.date >= d1) && (!d2 || e.date <= d2) && (!hide || !e.unavailable) && (!q || r._text.indexOf(q) >= 0);
+            (!m.length || m.indexOf(e.date.slice(0, 7)) >= 0) && (!d1 || e.date >= d1) && (!d2 || e.date <= d2) && (!hide || !e.unavailable) && (!q || r._text.indexOf(q) >= 0);
           r.style.display = ok ? '' : 'none';
           if (ok) k++;
         });
@@ -302,12 +317,17 @@
     ['fv', 'fa', 'ft', 'fs'].forEach(function (id) { $(id).addEventListener('change', apply); });
     $('fq').addEventListener('input', apply);
     /* Month and exact dates are two ways to say the same thing, so choosing one clears the other. */
-    $('fm').addEventListener('change', function () { if ($('fm').value) { $('fd1').value = ''; $('fd2').value = ''; } apply(); });
+    monthBox.addEventListener('change', function () {
+      if (pickedMonths().length) { $('fd1').value = ''; $('fd2').value = ''; }
+      labelMonths();
+      apply();
+    });
     ['fd1', 'fd2'].forEach(function (id) {
-      $(id).addEventListener('change', function () { if ($(id).value) $('fm').value = ''; apply(); });
+      $(id).addEventListener('change', function () { if ($(id).value) clearMonths(); apply(); });
     });
     $('fx').addEventListener('click', function () {
-      ['fv', 'fa', 'ft', 'fm', 'fq', 'fd1', 'fd2'].forEach(function (id) { $(id).value = ''; });
+      ['fv', 'fa', 'ft', 'fq', 'fd1', 'fd2'].forEach(function (id) { $(id).value = ''; });
+      clearMonths();
       $('fs').checked = false;
       apply();
     });

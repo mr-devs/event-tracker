@@ -29,7 +29,7 @@
 <select id="fv" aria-label="Venue"><option value="">All venues</option></select>
 <select id="fa" aria-label="Area"><option value="">All areas</option></select>
 <select id="ft" aria-label="Type"><option value="">All types</option></select>
-<select id="fm" aria-label="Month"><option value="">All months</option></select>
+<details class="ms" id="fm"><summary aria-label="Months"><span id="fm-label">All months</span></summary><div class="ms-list" id="fm-list" role="group" aria-label="Months"></div></details>
 <label class="dt" for="fd1">From <input id="fd1" type="date"></label>
 <label class="dt" for="fd2">To <input id="fd2" type="date"></label>
 <input id="fq" type="search" placeholder="Search artist, venue or genre" aria-label="Search">
