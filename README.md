@@ -48,7 +48,7 @@ To see the page as it will look on a later day, add `?today=YYYY-MM-DD` to the U
 | field | meaning |
 |---|---|
 | `snapshot_date` | the day the calendars were read; shown as "Last updated" |
-| `window_start`, `window_end` | the date range covered; used for the page heading |
+| `window_start`, `window_end` | the date range covered; shown in the summary line |
 | `timezone` | `America/Los_Angeles`; "today" is worked out in this zone |
 | `event_count`, `venue_count` | must match the data |
 | `types` | the allowed values of an event's `type` |

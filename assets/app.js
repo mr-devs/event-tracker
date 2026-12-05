@@ -53,7 +53,6 @@
     opts.timeZone = 'UTC';
     return new Intl.DateTimeFormat('en-US', opts).format(new Date(Date.UTC(a[0], a[1] - 1, a[2])));
   }
-  var shortDate = function (iso) { return fmt(iso, { month: 'short', day: 'numeric' }); };
   var fullDate = function (iso) { return fmt(iso, { month: 'short', day: 'numeric', year: 'numeric' }); };
 
   /* ---------- small utilities ---------- */
@@ -168,10 +167,6 @@
 
     /* Title and summary */
     var start = meta.window_start, end = meta.window_end;
-    if (start && end) {
-      $('title').textContent = 'Bay Area shows, ' + shortDate(start) + ' to ' + shortDate(end);
-      document.title = 'Bay Area Shows: ' + fullDate(start) + ' to ' + fullDate(end);
-    }
     var sub = $('sub');
     sub.textContent = '';
     var music = shown.filter(function (e) { return e.type === 'Music'; }).length;
