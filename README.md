@@ -2,7 +2,7 @@
 
 Upcoming shows at about 50 Bay Area venues, on one filterable page.
 
-**Live site:** https://mr-devs.github.io/event-tracker/
+**Live site:** https://www.matthewdeverna.com/event-tracker/ (`https://mr-devs.github.io/event-tracker/` redirects there, because the account's Pages site uses a custom domain)
 
 The listings are a snapshot gathered from each venue's own calendar. They are not live: the page shows when it was last updated, and hides days that have already passed. Listings change, so check the venue before buying.
 
