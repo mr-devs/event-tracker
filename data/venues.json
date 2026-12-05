@@ -1,0 +1,410 @@
+[
+ {
+  "name": "The Independent",
+  "area": "San Francisco",
+  "url": "https://www.theindependentsf.com/",
+  "events": 36,
+  "coverage": "ok",
+  "fetch_notes": "Home page lists every show; plain fetch works. Show time only, no prices."
+ },
+ {
+  "name": "Rickshaw Stop",
+  "area": "San Francisco",
+  "url": "https://www.rickshawstop.com/",
+  "events": 12,
+  "coverage": "ok",
+  "fetch_notes": "Home page list; plain fetch works. Event pages on seetickets carry a genre tag."
+ },
+ {
+  "name": "Bottom of the Hill",
+  "area": "San Francisco",
+  "url": "http://www.bottomofthehill.com/calendar.html",
+  "events": 24,
+  "coverage": "ok",
+  "fetch_notes": "calendar.html is static and includes a genre label under every band. Use those labels."
+ },
+ {
+  "name": "Great American Music Hall",
+  "area": "San Francisco",
+  "url": "https://gamh.com/calendar/",
+  "events": 32,
+  "coverage": "ok",
+  "fetch_notes": "gamh.com/calendar needs the '+ Load more events' button clicked until the window is covered (JS)."
+ },
+ {
+  "name": "Boom Boom Room",
+  "area": "San Francisco",
+  "url": "https://www.boomboomroom.com/",
+  "events": 8,
+  "coverage": "ok",
+  "fetch_notes": "Home page list; plain fetch. Posts only a few weeks ahead. Event pages describe each act's genre."
+ },
+ {
+  "name": "Bimbo's 365 Club",
+  "area": "San Francisco",
+  "url": "https://www.bimbos365club.com/",
+  "events": 9,
+  "coverage": "ok",
+  "fetch_notes": "Home page list, paginated with a Next link. No prices."
+ },
+ {
+  "name": "Brick & Mortar Music Hall",
+  "area": "San Francisco",
+  "url": "https://www.brickandmortarmusic.com/",
+  "events": 19,
+  "coverage": "ok",
+  "fetch_notes": "Home page list; plain fetch. Artist bios (sometimes with genre) at /tm-attraction/<slug>/. Prices include fees."
+ },
+ {
+  "name": "August Hall",
+  "area": "San Francisco",
+  "url": "https://www.augusthallsf.com/calendar/",
+  "events": 21,
+  "coverage": "ok",
+  "fetch_notes": "/calendar/ renders with JS; title and date only."
+ },
+ {
+  "name": "The Chapel",
+  "area": "San Francisco",
+  "url": "https://thechapelsf.com/music/",
+  "events": 21,
+  "coverage": "ok",
+  "fetch_notes": "/music/ list is paginated by AJAX (pages 1-5, ?list1page=N). Needs a browser or the paged URLs."
+ },
+ {
+  "name": "Kilowatt",
+  "area": "San Francisco",
+  "url": "https://kilowattbar.com/events",
+  "events": 34,
+  "coverage": "ok",
+  "fetch_notes": "/events is a DICE widget; the 'Load more' button needs a real click. Prices include fees."
+ },
+ {
+  "name": "Cafe du Nord",
+  "area": "San Francisco",
+  "url": "https://cafedunord.com/shows",
+  "events": 7,
+  "coverage": "ok",
+  "fetch_notes": "cafedunord.com/shows lists both rooms; keep rows marked Cafe du Nord (downstairs)."
+ },
+ {
+  "name": "Swedish American Hall",
+  "area": "San Francisco",
+  "url": "https://cafedunord.com/",
+  "events": 7,
+  "coverage": "ok",
+  "fetch_notes": "cafedunord.com/shows lists both rooms; keep rows marked Swedish American Hall (upstairs)."
+ },
+ {
+  "name": "The Fillmore",
+  "area": "San Francisco",
+  "url": "https://www.thefillmore.com/shows",
+  "events": 20,
+  "coverage": "ok",
+  "fetch_notes": "/shows renders with JS (Live Nation). Title and date only; skip multi-day pass rows."
+ },
+ {
+  "name": "The Castro Theatre",
+  "area": "San Francisco",
+  "url": "https://thecastro.com/",
+  "events": 29,
+  "coverage": "ok",
+  "fetch_notes": "Home page list; plain fetch. Event detail at /events/<slug>. Mix of concerts, films, comedy."
+ },
+ {
+  "name": "The Masonic",
+  "area": "San Francisco",
+  "url": "https://sfmasonic.com/",
+  "events": 17,
+  "coverage": "ok",
+  "fetch_notes": "Home page list; plain fetch. Title and date only. Duplicate listings on one date are separate shows."
+ },
+ {
+  "name": "Bill Graham Civic Auditorium",
+  "area": "San Francisco",
+  "url": "https://billgrahamcivic.com/",
+  "events": 9,
+  "coverage": "ok",
+  "fetch_notes": "Home page list; plain fetch. Includes League One Volleyball matches (type Sports)."
+ },
+ {
+  "name": "Pier 48 (Club Darc)",
+  "area": "San Francisco",
+  "url": "https://www.clubdarc.com/",
+  "events": 4,
+  "coverage": "ok",
+  "fetch_notes": "clubdarc.com has no listing, only a ticket link. Use AXS or press coverage; say so in notes."
+ },
+ {
+  "name": "Fox Theater (Oakland)",
+  "area": "East Bay",
+  "url": "https://thefoxoakland.com/",
+  "events": 12,
+  "coverage": "ok",
+  "fetch_notes": "Home page list; plain fetch."
+ },
+ {
+  "name": "Greek Theatre (Berkeley)",
+  "area": "East Bay",
+  "url": "https://thegreekberkeley.com/",
+  "events": 0,
+  "coverage": "none listed",
+  "fetch_notes": "Home page list; seasonal (roughly April to October)."
+ },
+ {
+  "name": "Uptown Theatre (Napa)",
+  "area": "North Bay",
+  "url": "https://www.uptowntheatrenapa.com/events/",
+  "events": 21,
+  "coverage": "ok",
+  "fetch_notes": "/events/ is paginated at /events/page/N/. Check page 2 for late-month dates."
+ },
+ {
+  "name": "Golden State Theatre (Monterey)",
+  "area": "Monterey",
+  "url": "https://www.goldenstatetheatre.com/",
+  "events": 21,
+  "coverage": "ok",
+  "fetch_notes": "Home page list with a 'Show more events' control. Single time, no prices."
+ },
+ {
+  "name": "The Guild Theatre (Menlo Park)",
+  "area": "Peninsula / South Bay",
+  "url": "https://guildtheatre.com/",
+  "events": 12,
+  "coverage": "ok",
+  "fetch_notes": "Home page list; plain fetch."
+ },
+ {
+  "name": "Stanford Live (Stanford)",
+  "area": "Peninsula / South Bay",
+  "url": "https://live.stanford.edu/events",
+  "events": 14,
+  "coverage": "ok",
+  "fetch_notes": "/events renders with JS; needs a browser. Skip workshops, master classes and student matinees. Page shows a genre tag per event."
+ },
+ {
+  "name": "Club Fox (Redwood City)",
+  "area": "Peninsula / South Bay",
+  "url": "https://www.clubfoxrwc.com/",
+  "events": 17,
+  "coverage": "ok",
+  "fetch_notes": "Home page list; plain fetch."
+ },
+ {
+  "name": "Fox Theatre (Redwood City)",
+  "area": "Peninsula / South Bay",
+  "url": "https://www.foxrwc.com/",
+  "events": 2,
+  "coverage": "ok",
+  "fetch_notes": "Home page list; plain fetch."
+ },
+ {
+  "name": "Meyhouse (Palo Alto)",
+  "area": "Peninsula / South Bay",
+  "url": "https://www.meyhouse.com/",
+  "events": 0,
+  "coverage": "not read",
+  "fetch_notes": "NOT READ on Dec 5 2026: robots.txt unreachable. Try a browser."
+ },
+ {
+  "name": "The Mountain Winery (Saratoga)",
+  "area": "Peninsula / South Bay",
+  "url": "https://www.mountainwinery.com/",
+  "events": 0,
+  "coverage": "none listed",
+  "fetch_notes": "Seasonal (summer). Home page had no dated events in December."
+ },
+ {
+  "name": "Freight & Salvage (Berkeley)",
+  "area": "East Bay",
+  "url": "https://thefreight.org/shows/",
+  "events": 38,
+  "coverage": "ok",
+  "fetch_notes": "/shows/ renders with JS; needs a browser. Shows a genre label per event; use it. Skip workshops."
+ },
+ {
+  "name": "The UC Theatre (Berkeley)",
+  "area": "East Bay",
+  "url": "https://www.theuctheatre.org/",
+  "events": 8,
+  "coverage": "ok",
+  "fetch_notes": "Home page list with genre labels; plain fetch."
+ },
+ {
+  "name": "Cornerstone (Berkeley)",
+  "area": "East Bay",
+  "url": "https://www.cornerstoneberkeley.com/events",
+  "events": 0,
+  "coverage": "none listed",
+  "fetch_notes": "/events showed nothing upcoming on Dec 5 2026. Tickets run through prekindle.com/events/cornerstone and tixr; check there."
+ },
+ {
+  "name": "924 Gilman (Berkeley)",
+  "area": "East Bay",
+  "url": "https://www.924gilman.org/",
+  "events": 14,
+  "coverage": "ok",
+  "fetch_notes": "Listings live at app.showslinger.com/e1/460/924-gilman/8c96699fd6, not on 924gilman.org."
+ },
+ {
+  "name": "Ivy Room (Albany)",
+  "area": "East Bay",
+  "url": "https://www.ivyroom.com/",
+  "events": 8,
+  "coverage": "ok",
+  "fetch_notes": "Home page list; plain fetch. Some genre labels."
+ },
+ {
+  "name": "Cal Performances (Berkeley)",
+  "area": "East Bay",
+  "url": "https://calperformances.org/2026-27-season/",
+  "events": 10,
+  "coverage": "ok",
+  "fetch_notes": "Season page URL changes yearly (/2026-27-season/). /events/ has no dates."
+ },
+ {
+  "name": "Yoshi's (Oakland)",
+  "area": "East Bay",
+  "url": "https://yoshis.com/events/calendar",
+  "events": 26,
+  "coverage": "ok",
+  "fetch_notes": "/events/calendar; plain fetch. Some genre labels. Skip add-on listings like wine tastings."
+ },
+ {
+  "name": "Paramount Theatre (Oakland)",
+  "area": "East Bay",
+  "url": "https://www.paramountoakland.org/events",
+  "events": 4,
+  "coverage": "ok",
+  "fetch_notes": "/events is paginated."
+ },
+ {
+  "name": "The New Parish (Oakland)",
+  "area": "East Bay",
+  "url": "https://thenewparish.com/",
+  "events": 0,
+  "coverage": "none listed",
+  "fetch_notes": "TicketWeb widget said 'no upcoming events' on Dec 5 2026. Re-check; may be a widget failure."
+ },
+ {
+  "name": "Crybaby (Oakland)",
+  "area": "East Bay",
+  "url": "https://crybaby.live/",
+  "events": 0,
+  "coverage": "none listed",
+  "fetch_notes": "TicketWeb widget said 'no upcoming events' on Dec 5 2026. Re-check; may be a widget failure."
+ },
+ {
+  "name": "The Catalyst (Santa Cruz)",
+  "area": "Santa Cruz",
+  "url": "https://catalystclub.com/",
+  "events": 12,
+  "coverage": "ok",
+  "fetch_notes": "Home page list with genre labels; plain fetch. Prices include fees."
+ },
+ {
+  "name": "Moe's Alley (Santa Cruz)",
+  "area": "Santa Cruz",
+  "url": "https://moesalley.com/",
+  "events": 20,
+  "coverage": "ok",
+  "fetch_notes": "Home page lists about six weeks; later dates did not load. Try /calendar/ in a browser."
+ },
+ {
+  "name": "Rio Theatre (Santa Cruz)",
+  "area": "Santa Cruz",
+  "url": "https://www.riotheatre.com/",
+  "events": 8,
+  "coverage": "ok",
+  "fetch_notes": "Home page list; plain fetch. Mix of concerts, talks, films."
+ },
+ {
+  "name": "Kuumbwa Jazz Center (Santa Cruz)",
+  "area": "Santa Cruz",
+  "url": "https://www.kuumbwajazz.org/calendar/",
+  "events": 20,
+  "coverage": "ok",
+  "fetch_notes": "Use /calendar/month/YYYY-MM/ per month; plain fetch works."
+ },
+ {
+  "name": "The Crepe Place (Santa Cruz)",
+  "area": "Santa Cruz",
+  "url": "https://www.thecrepeplace.com/shows",
+  "events": 35,
+  "coverage": "ok",
+  "fetch_notes": "/shows; plain fetch. Many free early sets. Drop presenter names (No Brainer Productions) from support."
+ },
+ {
+  "name": "Felton Music Hall (Felton)",
+  "area": "Santa Cruz",
+  "url": "https://feltonmusichall.com/",
+  "events": 0,
+  "coverage": "not read",
+  "fetch_notes": "NOT READ on Dec 5 2026: home page shows no list and /calendar/ returned an error. Try a browser."
+ },
+ {
+  "name": "Old Princeton Landing (Half Moon Bay)",
+  "area": "Coast",
+  "url": "https://www.oplhmb.com/",
+  "events": 1,
+  "coverage": "ok",
+  "fetch_notes": "Home page list; plain fetch. Often only a few events posted."
+ },
+ {
+  "name": "Bach Dancing & Dynamite Society (Half Moon Bay)",
+  "area": "Coast",
+  "url": "https://bachddsoc.org/",
+  "events": 3,
+  "coverage": "ok",
+  "fetch_notes": "Home page 'Upcoming events'; Sunday 4:30 PM jazz."
+ },
+ {
+  "name": "The Warfield",
+  "area": "San Francisco",
+  "url": "https://www.thewarfieldtheatre.com/events",
+  "events": 6,
+  "coverage": "ok",
+  "fetch_notes": "/events; plain fetch returned a partial list. Check pagination."
+ },
+ {
+  "name": "Regency Ballroom",
+  "area": "San Francisco",
+  "url": "https://www.theregencyballroom.com/",
+  "events": 4,
+  "coverage": "ok",
+  "fetch_notes": "/events returned 403 even in a browser; the home page lists only a few shows."
+ },
+ {
+  "name": "SFJAZZ Center",
+  "area": "San Francisco",
+  "url": "https://www.sfjazz.org/calendar/",
+  "events": 53,
+  "coverage": "ok",
+  "fetch_notes": "/calendar/?date=YYYY-MM-DD&layout=A, one month per load, JS-rendered. Merge early and late sets on one night into one row. Skip livestream-only, listening parties and jam sessions."
+ },
+ {
+  "name": "Sweetwater Music Hall (Mill Valley)",
+  "area": "North Bay",
+  "url": "https://sweetwatermusichall.org/events/?view=list",
+  "events": 31,
+  "coverage": "ok",
+  "fetch_notes": "Use /events/?view=list; plain fetch."
+ },
+ {
+  "name": "Mystic Theatre (Petaluma)",
+  "area": "North Bay",
+  "url": "https://mystictheatre.com/",
+  "events": 12,
+  "coverage": "ok",
+  "fetch_notes": "Home page list with genre labels; paginated."
+ },
+ {
+  "name": "Gundlach Bundschu (Sonoma)",
+  "area": "North Bay",
+  "url": "https://www.gunbun.com/events/",
+  "events": 1,
+  "coverage": "ok",
+  "fetch_notes": "/events/; concerts are rare in winter."
+ }
+]

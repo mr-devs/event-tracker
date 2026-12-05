@@ -1,0 +1,296 @@
+/* Bay Area shows: renders the listings table from data/events.json and data/venues.json.
+   No dependencies. Paths are relative because the site is served from /event-tracker/. */
+(function () {
+  'use strict';
+
+  var EVENTS_URL = './data/events.json';
+  var VENUES_URL = './data/venues.json';
+  var DEFAULT_TZ = 'America/Los_Angeles';
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* Small DOM helper: el('a', {href: '…'}, 'text', childNode, …) */
+  function el(tag, attrs) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (k === 'class') node.className = attrs[k];
+        else node.setAttribute(k, attrs[k]);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c == null) continue;
+      node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    }
+    return node;
+  }
+
+  function extLink(href, text) {
+    return el('a', { href: href, target: '_blank', rel: 'noopener' }, text);
+  }
+
+  /* ---------- dates ---------- */
+
+  /* Today's date as YYYY-MM-DD in the given time zone. `?today=YYYY-MM-DD` overrides it for testing. */
+  function todayIn(tz) {
+    var override = new URLSearchParams(location.search).get('today');
+    if (override && /^\d{4}-\d{2}-\d{2}$/.test(override)) return override;
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var p = {};
+      parts.forEach(function (x) { p[x.type] = x.value; });
+      return p.year + '-' + p.month + '-' + p.day;
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+  }
+
+  /* Calendar dates are formatted in UTC so the viewer's own time zone never shifts the day. */
+  function fmt(iso, opts) {
+    var a = iso.split('-').map(Number);
+    opts.timeZone = 'UTC';
+    return new Intl.DateTimeFormat('en-US', opts).format(new Date(Date.UTC(a[0], a[1] - 1, a[2])));
+  }
+  var shortDate = function (iso) { return fmt(iso, { month: 'short', day: 'numeric' }); };
+  var fullDate = function (iso) { return fmt(iso, { month: 'short', day: 'numeric', year: 'numeric' }); };
+
+  /* ---------- small utilities ---------- */
+
+  function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+
+  function joinAnd(list) {
+    if (list.length < 2) return list.join('');
+    if (list.length === 2) return list[0] + ' and ' + list[1];
+    return list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1];
+  }
+
+  function count(items, key) {
+    var m = new Map();
+    items.forEach(function (x) { m.set(x[key], (m.get(x[key]) || 0) + 1); });
+    return m;
+  }
+
+  /* Dot colour per venue: hues spread by the golden angle in venues.json order,
+     with a name hash as the fallback for a venue that is not in that file. */
+  var hues = new Map();
+  function hue(name) {
+    if (hues.has(name)) return hues.get(name);
+    var h = 2166136261;
+    for (var i = 0; i < name.length; i++) { h ^= name.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0) % 360;
+  }
+  function dot(name) { return el('i', { style: 'background:hsl(' + hue(name) + ' 55% 52%)', 'aria-hidden': 'true' }); }
+
+  /* "Fox Theater (Oakland)" -> "Fox Theater", for running prose. */
+  function bare(name) { return name.replace(/\s*\([^)]*\)\s*$/, ''); }
+
+  /* Google search for an act: parentheticals dropped, " music" added for music events. */
+  function searchUrl(name, type) {
+    var q = name.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').replace(/\s+([:,;])/g, '$1').trim();
+    if (type === 'Music' || type === 'Music + film') q += ' music';
+    return 'https://www.google.com/search?q=' + encodeURIComponent(q).replace(/%20/g, '+');
+  }
+
+  /* Split "A, B (x, y), C" on commas that are not inside parentheses. */
+  function splitActs(s) {
+    var out = [], depth = 0, cur = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      if (ch === '(') depth++;
+      else if (ch === ')') depth = Math.max(0, depth - 1);
+      if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+    out.push(cur.trim());
+    return out.filter(Boolean);
+  }
+
+  var TYPE_CLASS = {
+    'Music': 'm', 'Music + film': 'm', 'DJ / dance night': 'dj', 'Comedy': 'c', 'Drag / burlesque': 'c',
+    'Film': 'f', 'Theater / dance': 'f', 'Talk / podcast': 'k'
+  };
+
+  /* ---------- rendering ---------- */
+
+  function eventRow(e, venueUrl) {
+    var head = el('td', { class: 'h' }, el('strong', null, extLink(searchUrl(e.title, e.type), e.title)));
+    var acts = splitActs(e.support || '');
+    if (acts.length) {
+      var sup = el('span', null, 'with ');
+      acts.forEach(function (a, i) {
+        if (i) sup.appendChild(document.createTextNode(', '));
+        sup.appendChild(extLink(searchUrl(a, e.type), a));
+      });
+      head.appendChild(sup);
+    }
+
+    var venue = el('td', { class: 'v' }, dot(e.venue), venueUrl ? extLink(venueUrl, e.venue) : e.venue);
+    var type = el('td', { class: 'ty' }, el('em', { class: TYPE_CLASS[e.type] || 'o' }, e.type));
+    var genre = el('td', { class: 'g' + (e.genre === 'Unknown' || e.genre === 'n/a' ? ' na' : '') }, e.genre);
+
+    var time = el('td', { class: 't' });
+    if (e.time) {
+      e.time.split(' / ').forEach(function (part, i) {
+        if (i) time.appendChild(el('br'));
+        time.appendChild(document.createTextNode(part));
+      });
+    } else time.textContent = '—';
+
+    var price = el('td', { class: 'p' }, e.price || '—');
+    var status = el('td', { class: 's' });
+    if (e.status) status.appendChild(el('span', { class: 'st ' + (e.unavailable ? 'x' : 'n') }, e.status));
+
+    var tr = el('tr', { class: 'ev' + (e.unavailable ? ' off' : '') }, head, venue, type, genre, time, price, status);
+    tr._e = e;
+    tr._text = [e.title, e.support, e.venue, e.area, e.type, e.genre, e.time, e.price, e.status].join(' ').toLowerCase();
+    return tr;
+  }
+
+  function fillSelect(id, entries) {
+    var sel = $(id);
+    entries.forEach(function (x) { sel.appendChild(el('option', { value: x[0] }, x[1])); });
+  }
+
+  function render(data, venues) {
+    var meta = data.meta || {};
+    var today = todayIn(meta.timezone || DEFAULT_TZ);
+    var shown = (data.events || [])
+      .filter(function (e) { return e.date >= today; })
+      .map(function (e, i) { return [e, i]; })
+      .sort(function (a, b) { return a[0].date < b[0].date ? -1 : a[0].date > b[0].date ? 1 : a[1] - b[1]; })
+      .map(function (x) { return x[0]; });
+
+    venues.forEach(function (v, i) { hues.set(v.name, Math.round(265 + i * 137.508) % 360); });
+    var urlOf = new Map(venues.map(function (v) { return [v.name, v.url]; }));
+    var byVenue = count(shown, 'venue'), byArea = count(shown, 'area'), byType = count(shown, 'type');
+
+    /* Title and summary */
+    var start = meta.window_start, end = meta.window_end;
+    if (start && end) {
+      $('title').textContent = 'Bay Area shows, ' + shortDate(start) + ' to ' + shortDate(end);
+      document.title = 'Bay Area Shows: ' + fullDate(start) + ' to ' + fullDate(end);
+    }
+    var sub = $('sub');
+    sub.textContent = '';
+    var music = shown.filter(function (e) { return e.type === 'Music'; }).length;
+    var sold = shown.filter(function (e) { return /^sold out$/i.test(e.status || ''); }).length;
+    var from = start && today > start ? today : start;
+    sub.appendChild(el('b', null, plural(shown.length, 'event')));
+    var line = ' at ' + plural(byVenue.size, 'venue') + ' around the Bay, from each venue’s own calendar';
+    if (shown.length && from && end) line += ', ' + fullDate(from) + ' to ' + fullDate(end);
+    line += '. ';
+    if (shown.length) {
+      line += music + (music === 1 ? ' is' : ' are') + ' music';
+      var rest = Array.from(byType.entries()).filter(function (x) { return x[0] !== 'Music'; })
+        .sort(function (a, b) { return b[1] - a[1]; }).map(function (x) { return x[0].toLowerCase().replace(/\bdj\b/, 'DJ'); });
+      if (rest.length) line += '; the rest ' + (shown.length - music === 1 ? 'is ' : 'are ') + joinAnd(rest);
+      line += '. ' + sold + (sold === 1 ? ' is' : ' are') + ' already sold out. ';
+    }
+    sub.appendChild(document.createTextNode(line));
+    if (meta.snapshot_date) sub.appendChild(el('span', { class: 'upd' }, 'Last updated ' + fullDate(meta.snapshot_date) + '.'));
+
+    /* Venues and notes */
+    var vlist = $('venues');
+    venues.forEach(function (v) {
+      var n = byVenue.get(v.name) || 0;
+      var label = n ? String(n) : (v.coverage === 'not read' ? 'not read' : 'none');
+      vlist.appendChild(el('li', null, dot(v.name), extLink(v.url, v.name), el('span', null, label)));
+    });
+
+    var notes = $('notes');
+    function note(label, text) { notes.appendChild(el('li', null, label ? el('b', null, label) : null, text)); }
+    function named(cov) { return venues.filter(function (v) { return v.coverage === cov; }).map(function (v) { return bare(v.name); }); }
+    var unread = named('not read'), empty = named('none listed'), partial = named('partial');
+    if (unread.length) note('Not read:', ' ' + joinAnd(unread) + ' could not be read at the last update, so ' + (unread.length === 1 ? 'its' : 'their') + ' listings may be missing or out of date.');
+    if (empty.length) note('None listed:', ' ' + joinAnd(empty) + ' showed no upcoming events on ' + (empty.length === 1 ? 'its' : 'their') + ' own ' + (empty.length === 1 ? 'calendar' : 'calendars') + ' (out of season, or nothing posted yet).');
+    if (partial.length) note('Partial:', ' ' + joinAnd(partial) + ' could only be read in part, so some dates may be missing.');
+    note('Genre', ' comes from the venue’s own label where it gives one and is otherwise a best-effort classification. Unknown means nothing reliable turned up; non-music events show n/a.');
+    note(null, 'Venue names link to the venue’s calendar. Headliners and supporting acts link to a Google search for that name.');
+    note(null, 'Times are PM unless marked. Listings change, so check the venue before buying.');
+
+    /* Filters */
+    fillSelect('fv', venues.filter(function (v) { return byVenue.has(v.name); })
+      .map(function (v) { return [v.name, v.name + ' (' + byVenue.get(v.name) + ')']; }));
+    var areaOrder = (meta.areas || []).filter(function (a) { return byArea.has(a); });
+    byArea.forEach(function (_, a) { if (areaOrder.indexOf(a) < 0) areaOrder.push(a); });
+    fillSelect('fa', areaOrder.sort(function (a, b) { return byArea.get(b) - byArea.get(a); })
+      .map(function (a) { return [a, a + ' (' + byArea.get(a) + ')']; }));
+    fillSelect('ft', Array.from(byType.entries()).sort(function (a, b) { return b[1] - a[1]; })
+      .map(function (x) { return [x[0], x[0] + ' (' + x[1] + ')']; }));
+
+    var months = Array.from(new Set(shown.map(function (e) { return e.date.slice(0, 7); }))).sort();
+    var multiYear = new Set(months.map(function (m) { return m.slice(0, 4); })).size > 1 && months.length > 12;
+    fillSelect('fm', months.map(function (m) {
+      return [m, fmt(m + '-01', multiYear ? { month: 'long', year: 'numeric' } : { month: 'long' })];
+    }));
+    if (months.length > 1 && months.length <= 3) {
+      $('fm').options[0].textContent = months.map(function (m) { return fmt(m + '-01', { month: 'short' }); }).join(' + ');
+    }
+
+    /* Table: one sticky band per day, then that day's events */
+    var tb = $('tb'), frag = document.createDocumentFragment(), groups = [], cur = null;
+    shown.forEach(function (e) {
+      if (!cur || cur.date !== e.date) {
+        var small = el('small');
+        var band = el('tr', { class: 'day' }, el('th', { colspan: '7', scope: 'colgroup' },
+          el('span', null, fmt(e.date, { weekday: 'long' })), ' ' + fmt(e.date, { month: 'long', day: 'numeric' }), small));
+        cur = { date: e.date, band: band, small: small, rows: [] };
+        groups.push(cur);
+        frag.appendChild(band);
+      }
+      var tr = eventRow(e, urlOf.get(e.venue));
+      cur.rows.push(tr);
+      frag.appendChild(tr);
+    });
+    tb.appendChild(frag);
+
+    var noneText = shown.length ? 'No shows match these filters.' : 'No upcoming shows in this snapshot. The listings need a refresh.';
+
+    function apply() {
+      var v = $('fv').value, a = $('fa').value, t = $('ft').value, m = $('fm').value,
+        q = $('fq').value.trim().toLowerCase(), hide = $('fs').checked, n = 0;
+      groups.forEach(function (g) {
+        var k = 0;
+        g.rows.forEach(function (r) {
+          var e = r._e;
+          var ok = (!v || e.venue === v) && (!a || e.area === a) && (!t || e.type === t) &&
+            (!m || e.date.slice(0, 7) === m) && (!hide || !e.unavailable) && (!q || r._text.indexOf(q) >= 0);
+          r.style.display = ok ? '' : 'none';
+          if (ok) k++;
+        });
+        g.band.style.display = k ? '' : 'none';
+        g.small.textContent = plural(k, 'event');
+        n += k;
+      });
+      $('n').textContent = plural(n, 'event');
+      $('none').textContent = noneText;
+      $('none').style.display = n ? 'none' : 'block';
+    }
+
+    ['fv', 'fa', 'ft', 'fm', 'fs'].forEach(function (id) { $(id).addEventListener('change', apply); });
+    $('fq').addEventListener('input', apply);
+    apply();
+  }
+
+  function fail(err) {
+    $('sub').textContent = 'The listings could not be loaded.';
+    var none = $('none');
+    none.className = 'err';
+    none.textContent = 'Could not load the event data (' + err.message + '). If you opened this file directly, serve the folder over HTTP instead, for example with: python3 -m http.server';
+    none.style.display = 'block';
+    if (window.console) console.error(err);
+  }
+
+  function getJson(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(url + ' returned ' + r.status);
+      return r.json();
+    });
+  }
+
+  Promise.all([getJson(EVENTS_URL), getJson(VENUES_URL)])
+    .then(function (res) { render(res[0], res[1]); })
+    .catch(fail);
+})();
