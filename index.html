@@ -14,13 +14,13 @@
 </head>
 <body>
 <main>
-<h1 id="title">Bay Area shows</h1>
+<h1>Bay Area shows</h1>
 <p class="sub" id="sub">Loading listings…</p>
 
 <details>
 <summary>Venues and notes <span>· sources, gaps and how to read the table</span></summary>
 <div class="about">
-<div><h2>Venues and event counts</h2><ul class="venues" id="venues"></ul></div>
+<div><h2>Venues and event counts</h2><ul class="legend" id="legend" aria-label="Dot shape by area"></ul><ul class="venues" id="venues"></ul></div>
 <div><h2>Notes</h2><ul class="notes" id="notes"></ul></div>
 </div>
 </details>
@@ -30,15 +30,18 @@
 <select id="fa" aria-label="Area"><option value="">All areas</option></select>
 <select id="ft" aria-label="Type"><option value="">All types</option></select>
 <select id="fm" aria-label="Month"><option value="">All months</option></select>
+<label class="dt" for="fd1">From <input id="fd1" type="date"></label>
+<label class="dt" for="fd2">To <input id="fd2" type="date"></label>
 <input id="fq" type="search" placeholder="Search artist, venue or genre" aria-label="Search">
 <label for="fs"><input id="fs" type="checkbox"> Hide sold out</label>
+<button id="fx" type="button">Clear</button>
 <span id="n" role="status" aria-live="polite"></span>
 </div>
 
 <div class="wrap">
 <table>
-<colgroup><col class="c-h"><col class="c-v"><col class="c-ty"><col class="c-g"><col class="c-t"><col class="c-p"><col class="c-s"></colgroup>
-<thead><tr><th scope="col">Show</th><th scope="col">Venue</th><th scope="col">Type</th><th scope="col">Genre</th><th scope="col">Time</th><th scope="col">Price</th><th scope="col">Status</th></tr></thead>
+<colgroup><col class="c-h"><col class="c-v"><col class="c-ci"><col class="c-ty"><col class="c-g"><col class="c-t"><col class="c-p"><col class="c-s"></colgroup>
+<thead><tr><th scope="col">Show</th><th scope="col">Venue</th><th scope="col">City</th><th scope="col">Type</th><th scope="col">Genre</th><th scope="col">Time</th><th scope="col">Price</th><th scope="col">Tickets</th></tr></thead>
 <tbody id="tb"></tbody>
 </table>
 <p id="none">No shows match these filters.</p>

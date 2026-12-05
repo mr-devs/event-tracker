@@ -33,6 +33,8 @@ python3 -m http.server
 
 Opening `index.html` straight from disk does not work, because browsers block `fetch` on `file://`.
 
+Each row's **Tickets** link is a Google search of the form "Buy tickets for <show> at <venue> <city> <date>"; the site does not pick a seller. Dates can be filtered by month or by an exact From/To range.
+
 To see the page as it will look on a later day, add `?today=YYYY-MM-DD` to the URL.
 
 ## The data files
@@ -60,7 +62,7 @@ Each event has exactly these fields:
 | field | meaning |
 |---|---|
 | `date` | `YYYY-MM-DD`, local date |
-| `venue` | must match a `name` in `venues.json` |
+| `venue` | must match a `name` in `venues.json` (the city is looked up from there) |
 | `area` | the venue's area |
 | `title` | headliner or event title |
 | `support` | comma-separated supporting acts, or empty |
@@ -77,7 +79,9 @@ A list. Each venue has:
 
 | field | meaning |
 |---|---|
-| `name`, `area` | as used in the events |
+| `name` | as used in the events; never includes the city |
+| `city` | the venue's city, shown in the City column and used in ticket searches |
+| `area` | the wider region (East Bay, Santa Cruz, ...); sets the shape of the venue's dot |
 | `url` | the venue's calendar; venue names on the page link here |
 | `events` | number of events for this venue in `events.json` |
 | `coverage` | `ok`, `partial`, `none listed` (read, nothing in the window) or `not read` (could not be read) |
@@ -116,7 +120,8 @@ Standard library only. It exits non-zero with one line per problem if:
 - an event's `venue` is not in `venues.json`, or its `area` disagrees with the venue's;
 - an event's `type` is not in `meta.types`;
 - `meta.event_count` or a venue's `events` count does not match the data;
-- two events share the same date, venue, title and time.
+- two events share the same date, venue, title and time;
+- a venue has no `city`, or still carries its city in its name.
 
 Run it after any hand edit to the data.
 

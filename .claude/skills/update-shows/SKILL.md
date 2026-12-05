@@ -9,7 +9,7 @@ argument-hint: "[window end date, YYYY-MM-DD]"
 You are refreshing a static site (GitHub Pages) that lists upcoming events at Bay Area venues. The page is rendered in the browser by `assets/app.js` from two files, and those two files are the only things this skill changes, apart from a genre cache:
 
 - `data/events.json`: `{ "meta": {...}, "events": [...] }`. `meta.schema` documents every event field; read it before you write a row.
-- `data/venues.json`: a list of venues with `name`, `area`, `url` (the calendar), `events` (count), `coverage` and `fetch_notes`.
+- `data/venues.json`: a list of venues with `name`, `city`, `area`, `url` (the calendar), `events` (count), `coverage` and `fetch_notes`.
 - `data/genres.json`: act name to genre cache (created on the first run, see Genre).
 
 **Goal:** replace the listings with what each venue's own calendar shows today, validate, show the user a diff summary, commit and push. Pushing redeploys the site.
@@ -54,7 +54,7 @@ Work through all of them, in order. There are about 50, so this takes a while; i
    - Two genuinely different shows at one venue on one date stay as two rows. They must differ in title or time, because the validator rejects two rows with the same date, venue, title and time.
    - Follow the existing conventions; look at the venue's current rows and match them:
      - `date`: `YYYY-MM-DD`, the local calendar date of the show.
-     - `venue` and `area`: copied exactly from `venues.json`.
+     - `venue` and `area`: copied exactly from `venues.json`. Venue names never include the city (`Fox Theater`, not `Fox Theater (Oakland)`); the city lives in the venue's `city` field and the page looks it up from there. Events have no `city` field. If you ever add a venue, give it `name`, `city` and `area`.
      - `support`: comma-separated acts, or `""`. Leave out presenter and promoter names.
      - `time`: free text such as `Doors 7:00 / Show 8:00`, `Show 9:00` or `8:00`; PM is assumed, so mark AM explicitly. Separate parts with ` / ` (the page breaks lines there). `""` when the calendar gives no time.
      - `price`: free text as the venue shows it (`$25`, `$22–25`, `Free`), or `""`.

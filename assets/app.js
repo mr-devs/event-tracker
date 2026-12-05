@@ -71,25 +71,37 @@
     return m;
   }
 
-  /* Dot colour per venue: hues spread by the golden angle in venues.json order,
-     with a name hash as the fallback for a venue that is not in that file. */
-  var hues = new Map();
+  /* Venue dots: the colour identifies the venue (hues spread by the golden angle in
+     venues.json order, name hash as the fallback) and the shape identifies its area. */
+  var SHAPES = ['ring', 'sq', 'dwn', 'dia', 'tri', 'dot', 'plus'];
+  var hues = new Map(), shapes = new Map(), venueOf = new Map();
   function hue(name) {
     if (hues.has(name)) return hues.get(name);
     var h = 2166136261;
     for (var i = 0; i < name.length; i++) { h ^= name.charCodeAt(i); h = Math.imul(h, 16777619); }
     return (h >>> 0) % 360;
   }
-  function dot(name) { return el('i', { style: 'background:hsl(' + hue(name) + ' 55% 52%)', 'aria-hidden': 'true' }); }
+  function shapeDot(area, colour) {
+    return el('i', { class: shapes.get(area) || 'dot', style: '--c:' + colour, title: area || '', 'aria-hidden': 'true' });
+  }
+  function dot(name, area) { return shapeDot(area, 'hsl(' + hue(name) + ' 55% 52%)'); }
 
-  /* "Fox Theater (Oakland)" -> "Fox Theater", for running prose. */
-  function bare(name) { return name.replace(/\s*\([^)]*\)\s*$/, ''); }
+  function clean(name) {
+    return name.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').replace(/\s+([:,;])/g, '$1').trim();
+  }
+  function google(q) { return 'https://www.google.com/search?q=' + encodeURIComponent(q).replace(/%20/g, '+'); }
+
+  /* Google search that starts the ticket hunt: "Buy tickets for <show> at <venue> <city> <date>". */
+  function ticketUrl(e, city) {
+    return google('Buy tickets for ' + clean(e.title) + ' at ' + clean(e.venue) + (city ? ' ' + city : '') + ' ' +
+      fmt(e.date, { month: 'long', day: 'numeric', year: 'numeric' }));
+  }
 
   /* Google search for an act: parentheticals dropped, " music" added for music events. */
   function searchUrl(name, type) {
-    var q = name.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').replace(/\s+([:,;])/g, '$1').trim();
+    var q = clean(name);
     if (type === 'Music' || type === 'Music + film') q += ' music';
-    return 'https://www.google.com/search?q=' + encodeURIComponent(q).replace(/%20/g, '+');
+    return google(q);
   }
 
   /* Split "A, B (x, y), C" on commas that are not inside parentheses. */
@@ -107,13 +119,14 @@
   }
 
   var TYPE_CLASS = {
-    'Music': 'm', 'Music + film': 'm', 'DJ / dance night': 'dj', 'Comedy': 'c', 'Drag / burlesque': 'c',
+    'Music': 'm', 'Music + film': 'm', 'DJ': 'dj', 'Comedy': 'c', 'Drag / burlesque': 'c',
     'Film': 'f', 'Theater / dance': 'f', 'Talk / podcast': 'k'
   };
 
   /* ---------- rendering ---------- */
 
-  function eventRow(e, venueUrl) {
+  function eventRow(e) {
+    var v = venueOf.get(e.venue) || {};
     var head = el('td', { class: 'h' }, el('strong', null, extLink(searchUrl(e.title, e.type), e.title)));
     var acts = splitActs(e.support || '');
     if (acts.length) {
@@ -125,14 +138,15 @@
       head.appendChild(sup);
     }
 
-    var venue = el('td', { class: 'v' }, dot(e.venue), venueUrl ? extLink(venueUrl, e.venue) : e.venue);
+    var venue = el('td', { class: 'v' }, dot(e.venue, e.area), v.url ? extLink(v.url, e.venue) : e.venue);
+    var city = el('td', { class: 'ci' }, v.city || '');
     var type = el('td', { class: 'ty' }, el('em', { class: TYPE_CLASS[e.type] || 'o' }, e.type));
     var genre = el('td', { class: 'g' + (e.genre === 'Unknown' || e.genre === 'n/a' ? ' na' : '') }, e.genre);
 
     var time = el('td', { class: 't' });
     if (e.time) {
       e.time.split(' / ').forEach(function (part, i) {
-        if (i) time.appendChild(el('br'));
+        if (i) { time.appendChild(el('span', { class: 'sep' }, ' / ')); time.appendChild(el('br')); }
         time.appendChild(document.createTextNode(part));
       });
     } else time.textContent = '—';
@@ -141,9 +155,16 @@
     var status = el('td', { class: 's' });
     if (e.status) status.appendChild(el('span', { class: 'st ' + (e.unavailable ? 'x' : 'n') }, e.status));
 
-    var tr = el('tr', { class: 'ev' + (e.unavailable ? ' off' : '') }, head, venue, type, genre, time, price, status);
+    if (!/cancel/i.test(e.status || '')) {
+      var buy = extLink(ticketUrl(e, v.city), 'Tickets');
+      buy.className = 'tix';
+      buy.setAttribute('aria-label', 'Search Google for tickets to ' + e.title);
+      status.appendChild(buy);
+    }
+
+    var tr = el('tr', { class: 'ev' + (e.unavailable ? ' off' : '') }, head, venue, city, type, genre, time, price, status);
     tr._e = e;
-    tr._text = [e.title, e.support, e.venue, e.area, e.type, e.genre, e.time, e.price, e.status].join(' ').toLowerCase();
+    tr._text = [e.title, e.support, e.venue, v.city, e.area, e.type, e.genre, e.time, e.price, e.status].join(' ').toLowerCase();
     return tr;
   }
 
@@ -162,10 +183,13 @@
       .map(function (x) { return x[0]; });
 
     venues.forEach(function (v, i) { hues.set(v.name, Math.round(265 + i * 137.508) % 360); });
-    var urlOf = new Map(venues.map(function (v) { return [v.name, v.url]; }));
+    venues.forEach(function (v) { venueOf.set(v.name, v); });
+    var areas = (meta.areas || []).slice();
+    venues.forEach(function (v) { if (areas.indexOf(v.area) < 0) areas.push(v.area); });
+    areas.forEach(function (a, i) { shapes.set(a, SHAPES[i % SHAPES.length]); });
     var byVenue = count(shown, 'venue'), byArea = count(shown, 'area'), byType = count(shown, 'type');
 
-    /* Title and summary */
+    /* Summary */
     var start = meta.window_start, end = meta.window_end;
     var sub = $('sub');
     sub.textContent = '';
@@ -191,23 +215,27 @@
     venues.forEach(function (v) {
       var n = byVenue.get(v.name) || 0;
       var label = n ? String(n) : (v.coverage === 'not read' ? 'not read' : 'none');
-      vlist.appendChild(el('li', null, dot(v.name), extLink(v.url, v.name), el('span', null, label)));
+      vlist.appendChild(el('li', null, dot(v.name, v.area), el('div', null, extLink(v.url, v.name), v.city ? el('small', null, ' ' + v.city) : null), el('span', null, label)));
     });
+
+    var legend = $('legend');
+    areas.forEach(function (a) { legend.appendChild(el('li', null, shapeDot(a, 'var(--mut)'), a)); });
 
     var notes = $('notes');
     function note(label, text) { notes.appendChild(el('li', null, label ? el('b', null, label) : null, text)); }
-    function named(cov) { return venues.filter(function (v) { return v.coverage === cov; }).map(function (v) { return bare(v.name); }); }
+    function named(cov) { return venues.filter(function (v) { return v.coverage === cov; }).map(function (v) { return v.name; }); }
     var unread = named('not read'), empty = named('none listed'), partial = named('partial');
     if (unread.length) note('Not read:', ' ' + joinAnd(unread) + ' could not be read at the last update, so ' + (unread.length === 1 ? 'its' : 'their') + ' listings may be missing or out of date.');
     if (empty.length) note('None listed:', ' ' + joinAnd(empty) + ' showed no upcoming events on ' + (empty.length === 1 ? 'its' : 'their') + ' own ' + (empty.length === 1 ? 'calendar' : 'calendars') + ' (out of season, or nothing posted yet).');
     if (partial.length) note('Partial:', ' ' + joinAnd(partial) + ' could only be read in part, so some dates may be missing.');
     note('Genre', ' comes from the venue’s own label where it gives one and is otherwise a best-effort classification. Unknown means nothing reliable turned up; non-music events show n/a.');
-    note(null, 'Venue names link to the venue’s calendar. Headliners and supporting acts link to a Google search for that name.');
+    note(null, 'Venue names link to the venue’s calendar. Headliners and supporting acts link to a Google search for that name. Dot colour marks the venue and dot shape marks its area.');
+    note('Tickets', ' opens a Google search for tickets to that show; it does not pick a seller. Buy from the venue or its official ticketing partner where you can.');
     note(null, 'Times are PM unless marked. Listings change, so check the venue before buying.');
 
     /* Filters */
     fillSelect('fv', venues.filter(function (v) { return byVenue.has(v.name); })
-      .map(function (v) { return [v.name, v.name + ' (' + byVenue.get(v.name) + ')']; }));
+      .map(function (v) { return [v.name, v.name + (v.city ? ', ' + v.city : '') + ' (' + byVenue.get(v.name) + ')']; }));
     var areaOrder = (meta.areas || []).filter(function (a) { return byArea.has(a); });
     byArea.forEach(function (_, a) { if (areaOrder.indexOf(a) < 0) areaOrder.push(a); });
     fillSelect('fa', areaOrder.sort(function (a, b) { return byArea.get(b) - byArea.get(a); })
@@ -224,18 +252,23 @@
       $('fm').options[0].textContent = months.map(function (m) { return fmt(m + '-01', { month: 'short' }); }).join(' + ');
     }
 
+    /* Date pickers are limited to the days that have listings. */
+    if (shown.length) {
+      ['fd1', 'fd2'].forEach(function (id) { $(id).min = shown[0].date; $(id).max = shown[shown.length - 1].date; });
+    }
+
     /* Table: one sticky band per day, then that day's events */
     var tb = $('tb'), frag = document.createDocumentFragment(), groups = [], cur = null;
     shown.forEach(function (e) {
       if (!cur || cur.date !== e.date) {
         var small = el('small');
-        var band = el('tr', { class: 'day' }, el('th', { colspan: '7', scope: 'colgroup' },
+        var band = el('tr', { class: 'day' }, el('th', { colspan: '8', scope: 'colgroup' },
           el('span', null, fmt(e.date, { weekday: 'long' })), ' ' + fmt(e.date, { month: 'long', day: 'numeric' }), small));
         cur = { date: e.date, band: band, small: small, rows: [] };
         groups.push(cur);
         frag.appendChild(band);
       }
-      var tr = eventRow(e, urlOf.get(e.venue));
+      var tr = eventRow(e);
       cur.rows.push(tr);
       frag.appendChild(tr);
     });
@@ -245,13 +278,15 @@
 
     function apply() {
       var v = $('fv').value, a = $('fa').value, t = $('ft').value, m = $('fm').value,
-        q = $('fq').value.trim().toLowerCase(), hide = $('fs').checked, n = 0;
+        q = $('fq').value.trim().toLowerCase(), hide = $('fs').checked, n = 0,
+        d1 = $('fd1').value, d2 = $('fd2').value;
+      if (d1 && d2 && d1 > d2) { var swap = d1; d1 = d2; d2 = swap; }
       groups.forEach(function (g) {
         var k = 0;
         g.rows.forEach(function (r) {
           var e = r._e;
           var ok = (!v || e.venue === v) && (!a || e.area === a) && (!t || e.type === t) &&
-            (!m || e.date.slice(0, 7) === m) && (!hide || !e.unavailable) && (!q || r._text.indexOf(q) >= 0);
+            (!m || e.date.slice(0, 7) === m) && (!d1 || e.date >= d1) && (!d2 || e.date <= d2) && (!hide || !e.unavailable) && (!q || r._text.indexOf(q) >= 0);
           r.style.display = ok ? '' : 'none';
           if (ok) k++;
         });
@@ -264,8 +299,26 @@
       $('none').style.display = n ? 'none' : 'block';
     }
 
-    ['fv', 'fa', 'ft', 'fm', 'fs'].forEach(function (id) { $(id).addEventListener('change', apply); });
+    ['fv', 'fa', 'ft', 'fs'].forEach(function (id) { $(id).addEventListener('change', apply); });
     $('fq').addEventListener('input', apply);
+    /* Month and exact dates are two ways to say the same thing, so choosing one clears the other. */
+    $('fm').addEventListener('change', function () { if ($('fm').value) { $('fd1').value = ''; $('fd2').value = ''; } apply(); });
+    ['fd1', 'fd2'].forEach(function (id) {
+      $(id).addEventListener('change', function () { if ($(id).value) $('fm').value = ''; apply(); });
+    });
+    $('fx').addEventListener('click', function () {
+      ['fv', 'fa', 'ft', 'fm', 'fq', 'fd1', 'fd2'].forEach(function (id) { $(id).value = ''; });
+      $('fs').checked = false;
+      apply();
+    });
+
+    /* Day bands stick just below the filter bar, whatever height it wraps to. */
+    var bar = document.querySelector('.bar');
+    function measure() { document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px'); }
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(bar);
+    window.addEventListener('resize', measure);
+    measure();
+
     apply();
   }
 

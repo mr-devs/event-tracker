@@ -15,7 +15,7 @@ from datetime import date
 from pathlib import Path
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-VENUE_FIELDS = ("name", "area", "url", "events", "coverage", "fetch_notes")
+VENUE_FIELDS = ("name", "city", "area", "url", "events", "coverage", "fetch_notes")
 COVERAGE = ("ok", "partial", "none listed", "not read")
 META_FIELDS = (
     "snapshot_date",
@@ -123,6 +123,13 @@ def validate(data_dir):
         if name in venue_area:
             errors.append(f"venue '{name}': listed more than once in venues.json")
         venue_area[name] = v.get("area")
+        city = v.get("city")
+        if "city" in v and not (isinstance(city, str) and city.strip()):
+            errors.append(f"venue '{name}': city is empty")
+        elif isinstance(city, str) and str(name).endswith(f"({city})"):
+            errors.append(
+                f"venue '{name}': the city belongs in 'city', not in the name"
+            )
         if "coverage" in v and v["coverage"] not in COVERAGE:
             errors.append(
                 f"venue '{name}': coverage {v['coverage']!r} is not one of {', '.join(COVERAGE)}"
