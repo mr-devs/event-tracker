@@ -290,9 +290,18 @@
     }
     function clearMonths() { monthBoxes.forEach(function (cb) { cb.checked = false; }); labelMonths(); }
 
-    /* Date filter: a small calendar per month. Click days to toggle them, shift-click to add
-       a run of days. Only days that have listings can be picked. None picked means all. */
+    /* Date filter: a small calendar per month. Click days to toggle them. For a run of days,
+       shift-click, or press "Select range" and pick the first and last day (the only way on a
+       touch screen). Only days that have listings can be picked. None picked means all. */
     var dateBox = $('fd'), dateLabel = $('fd-label'), pickedDays = new Set(), dayBtns = new Map(), lastDay = null;
+    var rangeBtn = $('fd-range'), dateHint = $('fd-hint'), rangeStep = 0; /* 0 off, 1 wants first day, 2 wants last day */
+    var HINT = dateHint.textContent;
+    function setRange(step) {
+      rangeStep = step;
+      rangeBtn.setAttribute('aria-pressed', String(step > 0));
+      dateHint.textContent = step === 1 ? 'Pick the first day.' : step === 2 ? 'Now pick the last day.' : HINT;
+    }
+    if (!months.length) dateBox.hidden = true;
     var haveDays = new Set(shown.map(function (e) { return e.date; }));
     function pad(n) { return (n < 10 ? '0' : '') + n; }
     months.forEach(function (m) {
@@ -317,10 +326,22 @@
         : p.length <= 2 ? p.map(function (d) { return fmt(d, { month: 'short', day: 'numeric' }); }).join(', ')
           : p.length + ' dates';
     }
-    function clearDays() { pickedDays.clear(); lastDay = null; syncDays(); }
+    function clearDays() { pickedDays.clear(); lastDay = null; setRange(0); syncDays(); }
 
+    /* While the bar is stuck to the top the page cannot scroll the calendar into view, so keep
+       it inside the window and let it scroll on its own. */
+    var dateList = dateBox.querySelector('.ms-list');
+    function fitDates() {
+      dateList.style.maxHeight = '';
+      if (!dateBox.open || getComputedStyle(document.querySelector('.bar')).position !== 'sticky') return;
+      dateList.style.maxHeight = Math.max(200, window.innerHeight - dateList.getBoundingClientRect().top - 12) + 'px';
+    }
+    dateBox.addEventListener('toggle', function () { if (!dateBox.open) setRange(0); fitDates(); });
+    window.addEventListener('resize', fitDates);
+
+    /* pointerdown, not click: iOS Safari does not send click for taps on plain content. */
     [monthBox, dateBox].forEach(function (box) {
-      document.addEventListener('click', function (ev) { if (box.open && !box.contains(ev.target)) box.open = false; });
+      document.addEventListener('pointerdown', function (ev) { if (box.open && !box.contains(ev.target)) box.open = false; });
       box.addEventListener('keydown', function (ev) {
         if (ev.key === 'Escape' && box.open) { box.open = false; box.querySelector('summary').focus(); }
       });
@@ -379,16 +400,27 @@
     $('fd-list').addEventListener('click', function (ev) {
       var iso = ev.target._iso;
       if (!iso || ev.target.disabled) return;
-      if (ev.shiftKey && lastDay && lastDay !== iso) {
+      if (rangeStep === 1) {
+        pickedDays.add(iso);
+        lastDay = iso;
+        setRange(2);
+      } else if ((ev.shiftKey || rangeStep === 2) && lastDay) {
         var lo = lastDay < iso ? lastDay : iso, hi = lastDay < iso ? iso : lastDay;
         dayBtns.forEach(function (b, d) { if (d >= lo && d <= hi) pickedDays.add(d); });
-      } else if (pickedDays.has(iso)) pickedDays.delete(iso);
-      else pickedDays.add(iso);
-      lastDay = iso;
+        lastDay = iso;
+        setRange(0);
+      } else if (pickedDays.has(iso)) {
+        pickedDays.delete(iso);
+        lastDay = null; /* a day just removed must not anchor the next shift-click */
+      } else {
+        pickedDays.add(iso);
+        lastDay = iso;
+      }
       if (pickedDays.size) clearMonths();
       syncDays();
       apply();
     });
+    rangeBtn.addEventListener('click', function () { setRange(rangeStep ? 0 : 1); });
     $('fd-clear').addEventListener('click', function () { clearDays(); apply(); });
     $('fx').addEventListener('click', function () {
       ['fv', 'fa', 'ft', 'fg', 'fq'].forEach(function (id) { $(id).value = ''; });
