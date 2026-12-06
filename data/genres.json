@@ -1883,6 +1883,10 @@
   "genre": "Indie pop",
   "source": "seed events.json"
  },
+ "Rivets & Rust": {
+  "genre": "Folk",
+  "source": "https://goodtimes.sc/?p=95924"
+ },
  "Robby D & The EFG's": {
   "genre": "Rock & roll / dance covers",
   "source": "seed events.json"
