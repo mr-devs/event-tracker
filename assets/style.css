@@ -67,13 +67,13 @@ col.c-v{width:15%}col.c-ci{width:122px}col.c-ty{width:12%}col.c-g{width:12%}col.
 .bar button{cursor:pointer;font-size:14px}.bar button:hover{border-color:var(--acc);color:var(--acc)}
 .bar label.dt{color:var(--mut);padding:0}
 tr.day th{top:var(--bar-h,56px)}
-i{width:10px;height:10px;background:var(--c,var(--mut))}
-i.sq{border-radius:1.5px}
+i{width:12px;height:12px;background:var(--c,var(--mut))}
+i.sq{border-radius:2px}
 i.tri{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
 i.dwn{border-radius:0;clip-path:polygon(0 0,100% 0,50% 100%)}
 i.dia{border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 i.plus{border-radius:0;clip-path:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%)}
-i.ring{background:transparent;box-shadow:inset 0 0 0 2.5px var(--c,var(--mut))}
+i.ring{background:transparent;box-shadow:inset 0 0 0 3px var(--c,var(--mut))}
 .legend{list-style:none;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut)}
 .legend li{display:inline-flex;align-items:center;gap:6px}
 .venues div{min-width:0}.venues small{color:var(--mut);font-size:12.5px}

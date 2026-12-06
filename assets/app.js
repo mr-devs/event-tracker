@@ -73,7 +73,7 @@
 
   /* Venue dots: the colour identifies the venue (hues spread by the golden angle in
      venues.json order, name hash as the fallback) and the shape identifies its area. */
-  var SHAPES = ['ring', 'sq', 'dwn', 'dia', 'tri', 'dot', 'plus'];
+  var SHAPES = ['dot', 'ring', 'dwn', 'dia', 'tri', 'sq', 'plus'];
   var hues = new Map(), shapes = new Map(), venueOf = new Map();
   function hue(name) {
     if (hues.has(name)) return hues.get(name);
