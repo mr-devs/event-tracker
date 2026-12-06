@@ -92,3 +92,26 @@ i.ring{background:transparent;box-shadow:inset 0 0 0 2.5px var(--c,var(--mut))}
 .ms-list{position:absolute;top:calc(100% + 4px);left:0;z-index:5;min-width:100%;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);box-shadow:0 6px 20px rgb(0 0 0/.14);display:grid;gap:2px}
 .bar .ms-list label{display:flex;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer}
 .ms-list label:hover{background:var(--band)}
+
+/* Header: one-line summary, notes behind a link, filters in two grouped rows */
+.sub{max-width:none}
+button.link{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+button.link:hover,button.link[aria-expanded=true]{color:var(--acc);text-decoration-color:currentColor}
+.about-card{margin:0 0 14px;padding-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.bar{display:block;padding:10px 0}
+.bar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar .row+.row{margin-top:8px}
+.bar .grp{display:contents}
+.bar input[type=search]{flex:1 1 260px}
+.bar select{max-width:230px}
+#ftog{display:none}
+.dates{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--mut);font-size:14px}
+.bar .dates input[type=date]{height:34px;padding:0;border:0;border-radius:4px;background:none;font-size:14px}
+#fx{margin-left:auto}#n{margin-left:4px}
+@media (max-width:900px){
+ #ftog{display:inline-block}
+ .bar .grp{display:none}
+ .bar.open .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 0 100%}
+ .bar.open .grp{min-width:0;max-width:100%}
+ .bar.open .grp select,.bar.open .grp .ms{flex:1 1 140px;max-width:none;min-width:0}
+ .bar.open #g2{margin-bottom:4px}
+}

@@ -15,27 +15,35 @@
 <body>
 <main>
 <h1>Bay Area shows</h1>
-<p class="sub" id="sub">Loading listings…</p>
+<p class="sub"><span id="sub">Loading listings…</span> · <button id="about-btn" class="link" type="button" aria-expanded="false" aria-controls="about">Venues and notes</button></p>
 
-<details>
-<summary>Venues and notes <span>· sources, gaps and how to read the table</span></summary>
+<section id="about" class="about-card" aria-label="Venues and notes" hidden>
 <div class="about">
 <div><h2>Venues and event counts</h2><ul class="legend" id="legend" aria-label="Dot shape by area"></ul><ul class="venues" id="venues"></ul></div>
 <div><h2>Notes</h2><ul class="notes" id="notes"></ul></div>
 </div>
-</details>
+</section>
 
 <div class="bar" role="search" aria-label="Filter events">
+<div class="row">
+<input id="fq" type="search" placeholder="Search artist, venue or genre" aria-label="Search">
+<button id="ftog" type="button" aria-expanded="false" aria-controls="g1 g2">Filters<span id="fcount"></span></button>
+<div class="grp" id="g1">
 <select id="fv" aria-label="Venue"><option value="">All venues</option></select>
 <select id="fa" aria-label="Area"><option value="">All areas</option></select>
 <select id="ft" aria-label="Type"><option value="">All types</option></select>
+<select id="fg" aria-label="Genre"><option value="">All genres</option></select>
+</div>
+</div>
+<div class="row">
+<div class="grp" id="g2">
 <details class="ms" id="fm"><summary aria-label="Months"><span id="fm-label">All months</span></summary><div class="ms-list" id="fm-list" role="group" aria-label="Months"></div></details>
-<label class="dt" for="fd1">From <input id="fd1" type="date"></label>
-<label class="dt" for="fd2">To <input id="fd2" type="date"></label>
-<input id="fq" type="search" placeholder="Search artist, venue or genre" aria-label="Search">
+<span class="dates" role="group" aria-label="Dates"><span aria-hidden="true">Dates</span><input id="fd1" type="date" aria-label="From date"><span aria-hidden="true">–</span><input id="fd2" type="date" aria-label="To date"></span>
 <label for="fs"><input id="fs" type="checkbox"> Hide sold out</label>
+</div>
 <button id="fx" type="button">Clear</button>
 <span id="n" role="status" aria-live="polite"></span>
+</div>
 </div>
 
 <div class="wrap">

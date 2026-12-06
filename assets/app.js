@@ -123,6 +123,33 @@
     'Film': 'f', 'Theater / dance': 'f', 'Talk / podcast': 'k'
   };
 
+  /* Genre families for the Genre filter. The data has hundreds of free-text genre labels, so each
+     one is matched against these patterns; a label such as "Jazz / pop" belongs to both families. */
+  var GENRE_FAMILIES = [
+    ['Jazz', /jazz|big band|swing|bossa|bebop|brass/],
+    ['Blues', /blues/],
+    ['Rock', /rock|grunge|surf|psychedel/],
+    ['Metal', /metal|doom|sludge|thrash/],
+    ['Punk / hardcore', /punk|hardcore|emo\b|\bska\b|diy/],
+    ['Indie / alternative', /indie|alternative|shoegaze|dream pop|post-|garage|noise|lo-fi|math|goth/],
+    ['Pop', /pop(?! punk)/],
+    ['Folk / country / Americana', /folk|americana|country|grass|roots|singer-songwriter|celtic|acoustic|honky|western|old-time|string band|fingerstyle/],
+    ['Soul / funk / R&B', /soul|funk|r&b|gospel|motown|disco/],
+    ['Hip-hop', /hip-hop|hip hop|\brap\b/],
+    ['Electronic / DJ', /electro|edm|house|techno|\bdj\b|dance|dubstep|drum and bass|ambient|synth/],
+    ['Classical / choral', /classical|choral|chamber|orchestra|opera|a cappella|symphon|baroque/],
+    ['Latin / world / reggae', /latin|salsa|cumbia|reggae|world|afro|hawaiian|ukulele|brazil|flamenco|mariachi|mexican|ranchera|taiko|caribbean|klezmer|balkan|indian/],
+    ['Jam / Grateful Dead', /jam|grateful dead/],
+    ['Tribute', /tribute|cover/]
+  ];
+  function genreFamilies(genre) {
+    var g = (genre || '').toLowerCase();
+    if (!g || g === 'n/a') return [];
+    if (g === 'unknown') return ['Unknown'];
+    var hit = GENRE_FAMILIES.filter(function (f) { return f[1].test(g); }).map(function (f) { return f[0]; });
+    return hit.length ? hit : ['Other'];
+  }
+
   /* ---------- rendering ---------- */
 
   function eventRow(e) {
@@ -164,6 +191,7 @@
 
     var tr = el('tr', { class: 'ev' + (e.unavailable ? ' off' : '') }, head, venue, city, type, genre, time, price, status);
     tr._e = e;
+    tr._fam = genreFamilies(e.genre);
     tr._text = [e.title, e.support, e.venue, v.city, e.area, e.type, e.genre, e.time, e.price, e.status].join(' ').toLowerCase();
     return tr;
   }
@@ -190,25 +218,17 @@
     var byVenue = count(shown, 'venue'), byArea = count(shown, 'area'), byType = count(shown, 'type');
 
     /* Summary */
-    var start = meta.window_start, end = meta.window_end;
     var sub = $('sub');
     sub.textContent = '';
-    var music = shown.filter(function (e) { return e.type === 'Music'; }).length;
-    var sold = shown.filter(function (e) { return /^sold out$/i.test(e.status || ''); }).length;
-    var from = start && today > start ? today : start;
     sub.appendChild(el('b', null, plural(shown.length, 'event')));
-    var line = ' at ' + plural(byVenue.size, 'venue') + ' around the Bay, from each venue’s own calendar';
-    if (shown.length && from && end) line += ', ' + fullDate(from) + ' to ' + fullDate(end);
-    line += '. ';
-    if (shown.length) {
-      line += music + (music === 1 ? ' is' : ' are') + ' music';
-      var rest = Array.from(byType.entries()).filter(function (x) { return x[0] !== 'Music'; })
-        .sort(function (a, b) { return b[1] - a[1]; }).map(function (x) { return x[0].toLowerCase().replace(/\bdj\b/, 'DJ'); });
-      if (rest.length) line += '; the rest ' + (shown.length - music === 1 ? 'is ' : 'are ') + joinAnd(rest);
-      line += '. ' + sold + (sold === 1 ? ' is' : ' are') + ' already sold out. ';
-    }
-    sub.appendChild(document.createTextNode(line));
-    if (meta.snapshot_date) sub.appendChild(el('span', { class: 'upd' }, 'Last updated ' + fullDate(meta.snapshot_date) + '.'));
+    sub.appendChild(document.createTextNode(' at ' + plural(byVenue.size, 'venue') +
+      (meta.snapshot_date ? ' \u00b7 Updated ' + fullDate(meta.snapshot_date) : '')));
+
+    var aboutBtn = $('about-btn'), about = $('about');
+    aboutBtn.addEventListener('click', function () {
+      about.hidden = !about.hidden;
+      aboutBtn.setAttribute('aria-expanded', String(!about.hidden));
+    });
 
     /* Venues and notes */
     var vlist = $('venues');
@@ -228,7 +248,7 @@
     if (unread.length) note('Not read:', ' ' + joinAnd(unread) + ' could not be read at the last update, so ' + (unread.length === 1 ? 'its' : 'their') + ' listings may be missing or out of date.');
     if (empty.length) note('None listed:', ' ' + joinAnd(empty) + ' showed no upcoming events on ' + (empty.length === 1 ? 'its' : 'their') + ' own ' + (empty.length === 1 ? 'calendar' : 'calendars') + ' (out of season, or nothing posted yet).');
     if (partial.length) note('Partial:', ' ' + joinAnd(partial) + ' could only be read in part, so some dates may be missing.');
-    note('Genre', ' comes from the venue’s own label where it gives one and is otherwise a best-effort classification. Unknown means nothing reliable turned up; non-music events show n/a.');
+    note('Genre', ' comes from the venue’s own label where it gives one and is otherwise a best-effort classification. Unknown means nothing reliable turned up; non-music events show n/a. The Genre filter groups these labels into broad families, and a show can sit in more than one.');
     note(null, 'Venue names link to the venue’s calendar. Headliners and supporting acts link to a Google search for that name. Dot colour marks the venue and dot shape marks its area.');
     note('Tickets', ' opens a Google search for tickets to that show; it does not pick a seller. Buy from the venue or its official ticketing partner where you can.');
     note(null, 'Times are PM unless marked. Listings change, so check the venue before buying.');
@@ -241,6 +261,13 @@
     fillSelect('fa', areaOrder.sort(function (a, b) { return byArea.get(b) - byArea.get(a); })
       .map(function (a) { return [a, a + ' (' + byArea.get(a) + ')']; }));
     fillSelect('ft', Array.from(byType.entries()).sort(function (a, b) { return b[1] - a[1]; })
+      .map(function (x) { return [x[0], x[0] + ' (' + x[1] + ')']; }));
+
+    var byFam = new Map();
+    shown.forEach(function (e) { genreFamilies(e.genre).forEach(function (f) { byFam.set(f, (byFam.get(f) || 0) + 1); }); });
+    var last = { Other: 1, Unknown: 2 };
+    fillSelect('fg', Array.from(byFam.entries())
+      .sort(function (a, b) { return (last[a[0]] || 0) - (last[b[0]] || 0) || b[1] - a[1]; })
       .map(function (x) { return [x[0], x[0] + ' (' + x[1] + ')']; }));
 
     var months = Array.from(new Set(shown.map(function (e) { return e.date.slice(0, 7); }))).sort();
@@ -292,7 +319,7 @@
     var noneText = shown.length ? 'No shows match these filters.' : 'No upcoming shows in this snapshot. The listings need a refresh.';
 
     function apply() {
-      var v = $('fv').value, a = $('fa').value, t = $('ft').value, m = pickedMonths(),
+      var v = $('fv').value, a = $('fa').value, t = $('ft').value, fam = $('fg').value, m = pickedMonths(),
         q = $('fq').value.trim().toLowerCase(), hide = $('fs').checked, n = 0,
         d1 = $('fd1').value, d2 = $('fd2').value;
       if (d1 && d2 && d1 > d2) { var swap = d1; d1 = d2; d2 = swap; }
@@ -300,7 +327,7 @@
         var k = 0;
         g.rows.forEach(function (r) {
           var e = r._e;
-          var ok = (!v || e.venue === v) && (!a || e.area === a) && (!t || e.type === t) &&
+          var ok = (!v || e.venue === v) && (!a || e.area === a) && (!t || e.type === t) && (!fam || r._fam.indexOf(fam) >= 0) &&
             (!m.length || m.indexOf(e.date.slice(0, 7)) >= 0) && (!d1 || e.date >= d1) && (!d2 || e.date <= d2) && (!hide || !e.unavailable) && (!q || r._text.indexOf(q) >= 0);
           r.style.display = ok ? '' : 'none';
           if (ok) k++;
@@ -310,11 +337,13 @@
         n += k;
       });
       $('n').textContent = plural(n, 'event');
+      var active = [v, a, t, fam, m.length, d1 || d2, hide].filter(Boolean).length;
+      $('fcount').textContent = active ? ' \u00b7 ' + active : '';
       $('none').textContent = noneText;
       $('none').style.display = n ? 'none' : 'block';
     }
 
-    ['fv', 'fa', 'ft', 'fs'].forEach(function (id) { $(id).addEventListener('change', apply); });
+    ['fv', 'fa', 'ft', 'fg', 'fs'].forEach(function (id) { $(id).addEventListener('change', apply); });
     $('fq').addEventListener('input', apply);
     /* Month and exact dates are two ways to say the same thing, so choosing one clears the other. */
     monthBox.addEventListener('change', function () {
@@ -326,10 +355,16 @@
       $(id).addEventListener('change', function () { if ($(id).value) clearMonths(); apply(); });
     });
     $('fx').addEventListener('click', function () {
-      ['fv', 'fa', 'ft', 'fq', 'fd1', 'fd2'].forEach(function (id) { $(id).value = ''; });
+      ['fv', 'fa', 'ft', 'fg', 'fq', 'fd1', 'fd2'].forEach(function (id) { $(id).value = ''; });
       clearMonths();
       $('fs').checked = false;
       apply();
+    });
+
+    /* On narrow screens the filters fold away behind the Filters button. */
+    $('ftog').addEventListener('click', function () {
+      var open = bar.classList.toggle('open');
+      $('ftog').setAttribute('aria-expanded', String(open));
     });
 
     /* Day bands stick just below the filter bar, whatever height it wraps to. */
