@@ -289,15 +289,42 @@
           : p.length + ' months';
     }
     function clearMonths() { monthBoxes.forEach(function (cb) { cb.checked = false; }); labelMonths(); }
-    document.addEventListener('click', function (ev) { if (monthBox.open && !monthBox.contains(ev.target)) monthBox.open = false; });
-    monthBox.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && monthBox.open) { monthBox.open = false; monthBox.querySelector('summary').focus(); }
-    });
 
-    /* Date pickers are limited to the days that have listings. */
-    if (shown.length) {
-      ['fd1', 'fd2'].forEach(function (id) { $(id).min = shown[0].date; $(id).max = shown[shown.length - 1].date; });
+    /* Date filter: a small calendar per month. Click days to toggle them, shift-click to add
+       a run of days. Only days that have listings can be picked. None picked means all. */
+    var dateBox = $('fd'), dateLabel = $('fd-label'), pickedDays = new Set(), dayBtns = new Map(), lastDay = null;
+    var haveDays = new Set(shown.map(function (e) { return e.date; }));
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    months.forEach(function (m) {
+      var y = +m.slice(0, 4), mo = +m.slice(5, 7);
+      var lead = new Date(Date.UTC(y, mo - 1, 1)).getUTCDay(), days = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+      var grid = el('div', { class: 'cal-grid' });
+      ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach(function (d) { grid.appendChild(el('span', { 'aria-hidden': 'true' }, d)); });
+      for (var i = 0; i < lead; i++) grid.appendChild(el('span'));
+      for (var d = 1; d <= days; d++) {
+        var iso = m + '-' + pad(d);
+        var b = el('button', { type: 'button', 'aria-pressed': 'false', 'aria-label': fmt(iso, { weekday: 'long', month: 'long', day: 'numeric' }) }, String(d));
+        b._iso = iso;
+        if (haveDays.has(iso)) dayBtns.set(iso, b); else b.disabled = true;
+        grid.appendChild(b);
+      }
+      $('fd-list').appendChild(el('div', { class: 'cal-m' }, el('h3', null, fmt(m + '-01', { month: 'long', year: 'numeric' })), grid));
+    });
+    function syncDays() {
+      dayBtns.forEach(function (b, iso) { b.setAttribute('aria-pressed', String(pickedDays.has(iso))); });
+      var p = Array.from(pickedDays).sort();
+      dateLabel.textContent = !p.length ? 'Any dates'
+        : p.length <= 2 ? p.map(function (d) { return fmt(d, { month: 'short', day: 'numeric' }); }).join(', ')
+          : p.length + ' dates';
     }
+    function clearDays() { pickedDays.clear(); lastDay = null; syncDays(); }
+
+    [monthBox, dateBox].forEach(function (box) {
+      document.addEventListener('click', function (ev) { if (box.open && !box.contains(ev.target)) box.open = false; });
+      box.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && box.open) { box.open = false; box.querySelector('summary').focus(); }
+      });
+    });
 
     /* Table: one sticky band per day, then that day's events */
     var tb = $('tb'), frag = document.createDocumentFragment(), groups = [], cur = null;
@@ -320,15 +347,13 @@
 
     function apply() {
       var v = $('fv').value, a = $('fa').value, t = $('ft').value, fam = $('fg').value, m = pickedMonths(),
-        q = $('fq').value.trim().toLowerCase(), hide = $('fs').checked, n = 0,
-        d1 = $('fd1').value, d2 = $('fd2').value;
-      if (d1 && d2 && d1 > d2) { var swap = d1; d1 = d2; d2 = swap; }
+        q = $('fq').value.trim().toLowerCase(), hide = $('fs').checked, n = 0, days = pickedDays.size;
       groups.forEach(function (g) {
         var k = 0;
         g.rows.forEach(function (r) {
           var e = r._e;
           var ok = (!v || e.venue === v) && (!a || e.area === a) && (!t || e.type === t) && (!fam || r._fam.indexOf(fam) >= 0) &&
-            (!m.length || m.indexOf(e.date.slice(0, 7)) >= 0) && (!d1 || e.date >= d1) && (!d2 || e.date <= d2) && (!hide || !e.unavailable) && (!q || r._text.indexOf(q) >= 0);
+            (!m.length || m.indexOf(e.date.slice(0, 7)) >= 0) && (!days || pickedDays.has(e.date)) && (!hide || !e.unavailable) && (!q || r._text.indexOf(q) >= 0);
           r.style.display = ok ? '' : 'none';
           if (ok) k++;
         });
@@ -337,7 +362,7 @@
         n += k;
       });
       $('n').textContent = plural(n, 'event');
-      var active = [v, a, t, fam, m.length, d1 || d2, hide].filter(Boolean).length;
+      var active = [v, a, t, fam, m.length, days, hide].filter(Boolean).length;
       $('fcount').textContent = active ? ' \u00b7 ' + active : '';
       $('none').textContent = noneText;
       $('none').style.display = n ? 'none' : 'block';
@@ -347,16 +372,28 @@
     $('fq').addEventListener('input', apply);
     /* Month and exact dates are two ways to say the same thing, so choosing one clears the other. */
     monthBox.addEventListener('change', function () {
-      if (pickedMonths().length) { $('fd1').value = ''; $('fd2').value = ''; }
+      if (pickedMonths().length) clearDays();
       labelMonths();
       apply();
     });
-    ['fd1', 'fd2'].forEach(function (id) {
-      $(id).addEventListener('change', function () { if ($(id).value) clearMonths(); apply(); });
+    $('fd-list').addEventListener('click', function (ev) {
+      var iso = ev.target._iso;
+      if (!iso || ev.target.disabled) return;
+      if (ev.shiftKey && lastDay && lastDay !== iso) {
+        var lo = lastDay < iso ? lastDay : iso, hi = lastDay < iso ? iso : lastDay;
+        dayBtns.forEach(function (b, d) { if (d >= lo && d <= hi) pickedDays.add(d); });
+      } else if (pickedDays.has(iso)) pickedDays.delete(iso);
+      else pickedDays.add(iso);
+      lastDay = iso;
+      if (pickedDays.size) clearMonths();
+      syncDays();
+      apply();
     });
+    $('fd-clear').addEventListener('click', function () { clearDays(); apply(); });
     $('fx').addEventListener('click', function () {
-      ['fv', 'fa', 'ft', 'fg', 'fq', 'fd1', 'fd2'].forEach(function (id) { $(id).value = ''; });
+      ['fv', 'fa', 'ft', 'fg', 'fq'].forEach(function (id) { $(id).value = ''; });
       clearMonths();
+      clearDays();
       $('fs').checked = false;
       apply();
     });

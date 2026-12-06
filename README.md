@@ -33,7 +33,7 @@ python3 -m http.server
 
 Opening `index.html` straight from disk does not work, because browsers block `fetch` on `file://`.
 
-Each row's **Tickets** link is a Google search of the form "Buy tickets for <show> at <venue> <city> <date>"; the site does not pick a seller. Dates can be filtered by month or by an exact From/To range. The Genre filter groups the free-text `genre` labels into broad families (Jazz, Rock, Folk / country / Americana, ...) using the keyword patterns in `GENRE_FAMILIES` at the top of `assets/app.js`; a label like "Jazz / pop" counts in both, and anything unmatched lands in Other.
+Each row's **Tickets** link is a Google search of the form "Buy tickets for <show> at <venue> <city> <date>"; the site does not pick a seller. Dates can be filtered by month or by picking any set of individual days in a calendar dropdown (shift-click adds a run of days). The Genre filter groups the free-text `genre` labels into broad families (Jazz, Rock, Folk / country / Americana, ...) using the keyword patterns in `GENRE_FAMILIES` at the top of `assets/app.js`; a label like "Jazz / pop" counts in both, and anything unmatched lands in Other.
 
 To see the page as it will look on a later day, add `?today=YYYY-MM-DD` to the URL.
 
