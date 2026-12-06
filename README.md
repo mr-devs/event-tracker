@@ -35,6 +35,8 @@ Opening `index.html` straight from disk does not work, because browsers block `f
 
 Each row's **Tickets** link is a Google search of the form "Buy tickets for <show> at <venue> <city> <date>"; the site does not pick a seller. Dates can be filtered by month or by picking any set of individual days in a calendar dropdown (shift-click or the "Select range" button adds a run of days). The Genre filter groups the free-text `genre` labels into broad families (Jazz, Rock, Folk / country / Americana, ...) using the keyword patterns in `GENRE_FAMILIES` at the top of `assets/app.js`; a label like "Jazz / pop" counts in both, and anything unmatched lands in Other.
 
+Each row also has a **Share** button and a **calendar** button. Share opens the system share sheet where the browser has one (most phones, Safari, Edge) and otherwise copies the text with the show's details and a link like `#show=2026-12-06/the-independent/fireworks`. The link is built from the date, venue and title, because rows have no stable ID; opening it scrolls to that show and marks it, or says the show has passed or left the listings. The calendar button offers a Google Calendar link or an `.ics` download, reading the start time from the free-text `time` (show time over doors, PM unless marked); shows get three hours unless the listing gives an end, and an unreadable time makes an all-day event.
+
 To see the page as it will look on a later day, add `?today=YYYY-MM-DD` to the URL.
 
 ## The data files

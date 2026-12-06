@@ -130,3 +130,26 @@ button.link:hover,button.link[aria-expanded=true]{color:var(--acc);text-decorati
  .bar.open .grp .cal{flex:1 0 100%}
  .cal .ms-list{max-width:100%}
 }
+
+/* Share and calendar: row buttons, the calendar menu, the shared-show mark and notice, the toast */
+col.c-s{width:150px}
+.acts{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.act{display:inline-flex;align-items:center;justify-content:center;width:26px;height:22px;padding:0;border:1px solid var(--line);border-radius:6px;background:none;color:var(--mut);cursor:pointer}
+.act:hover,.act[aria-expanded=true]{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.calmenu{position:absolute;z-index:10;display:grid;min-width:200px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--card);box-shadow:0 6px 20px rgb(0 0 0/.14);font-size:14px}
+.calmenu[hidden]{display:none}
+.calmenu a,.calmenu button{display:block;padding:7px 10px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.calmenu a:hover,.calmenu button:hover,.calmenu a:focus-visible,.calmenu button:focus-visible{background:var(--band)}
+tr.ev.hl{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+tr.ev.hl td.h{box-shadow:inset 3px 0 0 var(--acc)}
+.notice{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:0 0 12px;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:8px;background:var(--card);font-size:14px}
+.notice[hidden]{display:none}
+.notice span{flex:1 1 200px}
+.notice button.link{color:var(--acc)}
+.notice .x{margin-left:auto;font-size:18px;line-height:1;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:20px;z-index:20;transform:translate(-50%,8px);max-width:calc(100vw - 32px);padding:9px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:14px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;overflow-wrap:anywhere}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1100px){
+ tr.ev.hl{box-shadow:inset 3px 0 0 var(--acc)}tr.ev.hl td.h{box-shadow:none}
+ .act{width:30px;height:26px}
+}
