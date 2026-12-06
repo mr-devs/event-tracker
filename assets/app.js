@@ -100,7 +100,7 @@
   /* Google search for an act: parentheticals dropped, " music" added for music events. */
   function searchUrl(name, type) {
     var q = clean(name);
-    if (type === 'Music' || type === 'Music + film') q += ' music';
+    if (type === 'Music') q += ' music';
     return google(q);
   }
 
@@ -119,7 +119,7 @@
   }
 
   var TYPE_CLASS = {
-    'Music': 'm', 'Music + film': 'm', 'DJ': 'dj', 'Comedy': 'c', 'Drag / burlesque': 'c',
+    'Music': 'm', 'Comedy': 'c', 'Drag / burlesque': 'c',
     'Film': 'f', 'Theater / dance': 'f', 'Talk / podcast': 'k'
   };
 

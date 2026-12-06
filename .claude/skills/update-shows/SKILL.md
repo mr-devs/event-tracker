@@ -91,6 +91,8 @@ Once a venue here reads cleanly, rewrite its `fetch_notes` to describe what work
 
 `type` must be one of the values in `meta.types`. Pick the closest fit. Add a new type only when nothing fits, and when you do, add it to `meta.types` in the same change (the validator rejects unknown types) and mention it in the summary.
 
+DJ sets and dance nights are `Music`; there is no separate DJ type, and the genre column carries the style. A film shown with live musicians (a band playing before a screening, an orchestra playing the score) is also `Music`. Do not add combined types such as `Music + film`: pick one, or use `Other` when neither fits.
+
 ## Genre
 
 In this order:

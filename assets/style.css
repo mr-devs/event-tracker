@@ -37,7 +37,6 @@ td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line);over
 .v{font-size:14px}.v i{margin-right:8px;transform:translateY(-1px)}
 .ty em{display:inline-block;font-style:normal;font-size:12px;font-weight:500;line-height:1.6;border-radius:99px;padding:0 9px;border:1px solid var(--line);color:var(--mut)}
 .ty em.m{border-color:transparent;background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--acc)}
-.ty em.dj{border-color:transparent;background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
 .g{font-size:14px}.g.na{color:var(--mut)}.t,.p{font-size:13.5px;color:var(--mut);font-variant-numeric:tabular-nums}
 .st{display:inline-block;font-size:12px;font-weight:600;line-height:1.6;border-radius:6px;padding:0 7px}
 .st.x{background:color-mix(in srgb,var(--hot) 13%,transparent);color:var(--hot)}.st.n{background:var(--band);color:var(--mut);font-weight:500}
