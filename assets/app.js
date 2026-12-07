@@ -171,10 +171,18 @@
     });
   }
   function showUrl(e) { return location.origin + location.pathname + '#show=' + e._key; }
+  /* Some share targets glue the share text onto the link ("#show=…/romare-live-dj Romare (Live +
+     DJ) The Independent…"). A key is only lowercase letters, digits, "-" and "/", so read that
+     much and drop the rest, tidying the address bar to the clean link. */
   function hashKey() {
     var m = /^#show=(.+)$/.exec(location.hash);
     if (!m) return null;
-    try { return decodeURIComponent(m[1]); } catch (err) { return m[1]; }
+    var raw = m[1];
+    try { raw = decodeURIComponent(raw); } catch (err) { /* keep it as it came */ }
+    var key = (/^[a-z0-9\/-]+/.exec(raw.toLowerCase()) || [''])[0].replace(/[\/-]+$/, '');
+    if (!key) return raw;
+    if (key !== raw && history.replaceState) history.replaceState(null, '', '#show=' + key);
+    return key;
   }
 
   /* ---------- share ---------- */
