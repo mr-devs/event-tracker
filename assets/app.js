@@ -150,51 +150,38 @@
     return hit.length ? hit : ['Other'];
   }
 
-  /* ---------- show links ---------- */
-
-  /* A show has no ID in the data, and each update replaces the rows, so a link names it by
-     date, venue and title: #show=2026-12-06/the-independent/fireworks. When two rows share all
-     three (early and late shows), every one of them also gets its time. */
+  /* A file-name-safe version of a string: "Romare (Live + DJ)" -> "romare-live-dj". */
   function slug(s) {
     return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
       .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, '');
   }
-  function assignKeys(events) {
-    var base = events.map(function (e) { return e.date + '/' + slug(e.venue) + '/' + (slug(e.title) || 'show'); });
-    var n = new Map(), used = new Set();
-    base.forEach(function (b) { n.set(b, (n.get(b) || 0) + 1); });
-    events.forEach(function (e, i) {
-      var k = base[i] + (n.get(base[i]) > 1 ? '/' + (slug(e.time) || 'x') : ''), j = 2, out = k;
-      while (used.has(out)) out = k + '-' + j++;
-      used.add(out);
-      e._key = out;
-    });
-  }
-  function showUrl(e) { return location.origin + location.pathname + '#show=' + e._key; }
-  /* Some share targets glue the share text onto the link ("#show=…/romare-live-dj Romare (Live +
-     DJ) The Independent…"). A key is only lowercase letters, digits, "-" and "/", so read that
-     much and drop the rest, tidying the address bar to the clean link. */
-  function hashKey() {
-    var m = /^#show=(.+)$/.exec(location.hash);
-    if (!m) return null;
-    var raw = m[1];
-    try { raw = decodeURIComponent(raw); } catch (err) { /* keep it as it came */ }
-    var key = (/^[a-z0-9\/-]+/.exec(raw.toLowerCase()) || [''])[0].replace(/[\/-]+$/, '');
-    if (!key) return raw;
-    if (key !== raw && history.replaceState) history.replaceState(null, '', '#show=' + key);
-    return key;
+
+  /* ---------- copy ---------- */
+
+  /* A Google Maps search for the venue. */
+  function mapUrl(e, v) {
+    return 'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent(clean(e.venue) + (v.city ? ', ' + v.city : '') + ', CA').replace(/%20/g, '+');
   }
 
-  /* ---------- share ---------- */
-
-  function shareText(e, v) {
-    var when = fmt(e.date, { weekday: 'short', month: 'short', day: 'numeric' });
-    return [
-      e.title + (e.support ? ' with ' + e.support : ''),
+  /* Everything about a show as plain text to paste into a message, with links the reader can
+     use: tickets (left out once cancelled), the venue's calendar and a map. */
+  function showText(e, v) {
+    var cancelled = /cancel/i.test(e.status || ''), genre = /^n\/?a$/i.test(e.genre || '') ? '' : e.genre;
+    var about = [
+      e.title,
+      e.support ? 'With ' + e.support : '',
+      [fmt(e.date, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }), e.time].filter(Boolean).join(' \u00b7 '),
       e.venue + (v.city ? ', ' + v.city : ''),
-      [when, e.time, e.price].filter(Boolean).join(' \u00b7 '),
-      e.status
-    ].filter(Boolean).join('\n');
+      [genre || e.type, e.price].filter(Boolean).join(' \u00b7 '),
+      e.status ? 'Status: ' + e.status : ''
+    ];
+    var links = [
+      cancelled ? '' : 'Tickets: ' + ticketUrl(e, v.city),
+      v.url ? 'Venue: ' + v.url : '',
+      'Map: ' + mapUrl(e, v)
+    ];
+    return about.filter(Boolean).join('\n') + '\n\n' + links.filter(Boolean).join('\n');
   }
 
   var toastTimer;
@@ -220,17 +207,9 @@
     });
   }
 
-  /* The phone's share sheet where there is one; otherwise copy the text and link. */
-  function share(e) {
-    var v = venueOf.get(e.venue) || {}, text = shareText(e, v), url = showUrl(e);
-    var data = { title: e.title, text: text, url: url };
-    function copy() {
-      copyText(text + '\n' + url).then(function () { toast('Copied the show details and link'); },
-        function () { toast('Could not copy. The link is ' + url); });
-    }
-    if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
-      navigator.share(data).catch(function (err) { if (!err || err.name !== 'AbortError') copy(); });
-    } else copy();
+  function copyShow(e) {
+    copyText(showText(e, venueOf.get(e.venue) || {})).then(function () { toast('Copied the show details'); },
+      function () { toast('Could not copy the show details'); });
   }
 
   /* ---------- calendar ---------- */
@@ -312,13 +291,12 @@
         e.price ? 'Price: ' + e.price : '',
         e.status ? 'Status: ' + e.status : '',
         v.url ? 'Venue calendar: ' + v.url : '',
-        'Listing: ' + showUrl(e),
         'Listings change, so check the venue before you go.'
       ].filter(Boolean).join('\n'),
       allDay: !start,
       start: start, end: end,
       date: e.date,
-      uid: e._key.replace(/\//g, '-') + '@event-tracker'
+      uid: [e.date, slug(e.venue), slug(e.title), slug(e.time)].filter(Boolean).join('-') + '@event-tracker'
     };
   }
 
@@ -360,7 +338,7 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
   }
 
-  var ICON_SHARE = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  var ICON_COPY = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   var ICON_CAL = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
   function iconButton(cls, svg, labelText) {
     var b = el('button', { type: 'button', class: 'act ' + cls, 'aria-label': labelText, title: labelText });
@@ -407,7 +385,7 @@
       buy.setAttribute('aria-label', 'Search Google for tickets to ' + e.title);
       tools.appendChild(buy);
     }
-    tools.appendChild(iconButton('share', ICON_SHARE, 'Share ' + e.title));
+    tools.appendChild(iconButton('copy', ICON_COPY, 'Copy the details for ' + e.title));
     if (!cancelled) {
       var cal = iconButton('calb', ICON_CAL, 'Add ' + e.title + ' to your calendar');
       cal.setAttribute('aria-haspopup', 'true');
@@ -440,7 +418,6 @@
   function render(data, venues) {
     var meta = data.meta || {};
     var tz = meta.timezone || DEFAULT_TZ, today = todayIn(tz);
-    assignKeys(data.events || []);
     var shown = (data.events || [])
       .filter(function (e) { return e.date >= today; })
       .map(function (e, i) { return [e, i]; })
@@ -611,7 +588,7 @@
     });
 
     /* Table: one sticky band per day, then that day's events */
-    var tb = $('tb'), frag = document.createDocumentFragment(), groups = [], cur = null, rowByKey = new Map();
+    var tb = $('tb'), frag = document.createDocumentFragment(), groups = [], cur = null;
     shown.forEach(function (e) {
       if (!cur || cur.date !== e.date) {
         var small = el('small');
@@ -622,7 +599,6 @@
         frag.appendChild(band);
       }
       var tr = eventRow(e);
-      rowByKey.set(e._key, tr);
       cur.rows.push(tr);
       frag.appendChild(tr);
     });
@@ -720,7 +696,7 @@
       var btn = ev.target.closest && ev.target.closest('button.act');
       if (!btn) return;
       var e = btn.closest('tr')._e;
-      if (btn.classList.contains('share')) share(e);
+      if (btn.classList.contains('copy')) copyShow(e);
       else if (calBtn === btn) closeCal(false);
       else openCal(btn, e);
     });
@@ -739,67 +715,6 @@
       if (window.innerWidth !== lastWidth) { lastWidth = window.innerWidth; closeCal(false); }
     });
 
-    /* A shared link (#show=…) brings that show into view and marks it. If it has gone, say so
-       and offer the venue's or the day's other shows. */
-    var notice = $('notice'), marked = [];
-    function say(text, action, label) {
-      notice.textContent = '';
-      notice.appendChild(el('span', null, text));
-      if (action) {
-        var go = el('button', { type: 'button', class: 'link' }, label);
-        go.addEventListener('click', function () { action(); notice.hidden = true; });
-        notice.appendChild(go);
-      }
-      var x = el('button', { type: 'button', class: 'link x', 'aria-label': 'Dismiss' }, '×');
-      x.addEventListener('click', function () { notice.hidden = true; });
-      notice.appendChild(x);
-      notice.hidden = false;
-    }
-    /* Keys gain or lose a time part when a same-day twin appears or goes, so: a link with a time
-       still finds a lone row with that same time; a link without one finds every performance. */
-    function findShared(key) {
-      if (rowByKey.has(key)) return [rowByKey.get(key)];
-      var parts = key.split('/'), base = parts.slice(0, 3).join('/');
-      if (parts.length > 3) {
-        var lone = rowByKey.get(base);
-        return lone && slug(lone._e.time) === parts[3] ? [lone] : [];
-      }
-      var hits = [];
-      rowByKey.forEach(function (tr, k) { if (k.indexOf(base + '/') === 0) hits.push(tr); });
-      return hits;
-    }
-    function openShared() {
-      marked.forEach(function (tr) { tr.classList.remove('hl'); });
-      notice.hidden = true;
-      var key = hashKey();
-      if (!key) return;
-      marked = findShared(key);
-      if (marked.length) {
-        if (marked.some(function (tr) { return tr.style.display === 'none'; })) clearAll();
-        marked.forEach(function (tr) { tr.classList.add('hl'); });
-        requestAnimationFrame(function () { marked[0].scrollIntoView({ block: 'center' }); });
-        return;
-      }
-      var parts = key.split('/'), d = parse(parts[0]);
-      var venue = venues.filter(function (v) { return slug(v.name) === parts[1]; })[0];
-      if (!d) { say('That show link is not one this page recognises.'); return; }
-      var day = fmt(d, { weekday: 'long', month: 'long', day: 'numeric' });
-      if (d < today) { say('That show was on ' + day + ', which has passed.'); return; }
-      var lost = 'That show is no longer in the listings. It may have been cancelled, moved or renamed. ';
-      function pickDay() { clearAll(); pickedDays.add(d); clearMonths(); syncDays(); }
-      if (venue && shown.some(function (e) { return e.date === d && e.venue === venue.name; })) {
-        say(lost, function () { pickDay(); $('fv').value = venue.name; apply(); }, 'See ' + venue.name + ' on ' + fmt(d, { month: 'short', day: 'numeric' }));
-      } else if (haveDays.has(d)) {
-        say(lost, function () { pickDay(); apply(); }, 'See all shows on ' + fmt(d, { month: 'short', day: 'numeric' }));
-      } else say(lost);
-    }
-    function parse(iso) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return null;
-      var a = iso.split('-').map(Number);
-      return new Date(Date.UTC(a[0], a[1] - 1, a[2])).toISOString().slice(0, 10) === iso ? iso : null;
-    }
-    window.addEventListener('hashchange', openShared);
-
     /* On narrow screens the filters fold away behind the Filters button. */
     $('ftog').addEventListener('click', function () {
       var open = bar.classList.toggle('open');
@@ -814,7 +729,6 @@
     measure();
 
     apply();
-    openShared();
   }
 
   function fail(err) {
