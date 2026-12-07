@@ -1,7 +1,7 @@
 ---
 name: update-shows
-description: Refresh the Bay Area show listings in data/events.json and data/venues.json from each venue's own calendar, then validate, summarize the changes, commit and push. Takes an optional end date, or a month (2027-03, "March") to refresh just that month. Use when the user runs /update-shows or asks to update, refresh or re-scrape the listings, shows, events or venues for this site.
-argument-hint: "[end date YYYY-MM-DD | month to focus on, e.g. 2027-03 or March]"
+description: Refresh the Bay Area show listings in data/events.json and data/venues.json from each venue's own calendar, then validate, summarize the changes, commit and push. Asks which months to search (or takes them as the argument, such as "March" or "feb, mar") and reads only those; a full refresh only when asked for. Use when the user runs /update-shows or asks to update, refresh or re-scrape the listings, shows, events or venues for this site.
+argument-hint: "[months to search, e.g. March or feb, mar | refresh <month> | full]"
 ---
 
 # Update the show listings
@@ -12,36 +12,49 @@ You are refreshing a static site (GitHub Pages) that lists upcoming events at Ba
 - `data/venues.json`: a list of venues with `name`, `city`, `area`, `url` (the calendar), `events` (count), `coverage` and `fetch_notes`.
 - `data/genres.json`: act name to genre cache (created on the first run, see Genre).
 
-**Goal:** replace the listings (or, in month mode, one month of them; see below) with what each venue's own calendar shows today, validate, show the user a diff summary, commit and push. Pushing redeploys the site.
+**Goal:** replace the listings for the months the user picks (or, when asked, all of them; see below) with what each venue's own calendar shows today, validate, show the user a diff summary, commit and push. Pushing redeploys the site.
 
 Do not touch `index.html`, `assets/` or `scripts/validate.py` as part of an update. If the data seems to need a schema change, stop and ask.
 
-## Window and focus month
+## Which dates to read
 
-The argument (`$ARGUMENTS`) picks one of two modes. Work it out with the bundled script, from the repo root, rather than by hand:
+Re-reading dates that are already listed costs a long run for little gain, so by default a run searches only the months the user picks. A full refresh of every listed date happens only when the user asks for one in so many words ("full refresh", "all", "everything").
+
+Work the dates out with the bundled script, from the repo root, never by hand.
+
+**1. If the user gave no argument (`$ARGUMENTS` is empty), ask which months to search.** Get the suggestions:
 
 ```sh
-python3 .claude/skills/update-shows/window.py $ARGUMENTS
+python3 .claude/skills/update-shows/window.py --options
 ```
 
-| argument | mode | range read this run |
+It prints JSON with a `question` and three `options`: the first month that is not fully listed yet and the two after it (for example "Rest of February 2027" when listings run through Feb 15, then March and April). Ask with AskUserQuestion, using that question text, the three options' `label` and `description` as given, `multiSelect: true`, and a short header such as `Months`. The tool adds an "Other" choice for free text, so do not add one. Map the picked labels back to their `value`s (such as `2027-02 2027-03`) and pass them first, then any "Other" text as written: `refresh` only applies to the months named after it, so putting the picked values first keeps "Rest of February" to its new days.
+
+**2. Run the script on the picked months, or on the argument:**
+
+```sh
+python3 .claude/skills/update-shows/window.py <values, "Other" text or $ARGUMENTS>
+```
+
+| what it is given | mode | dates read this run |
 |---|---|---|
-| none | full | today to the last day of the month that contains the date 56 days from today (run on 2026-12-05: 56 days later is 2027-01-30, so the range ends 2027-01-31) |
+| months: `2027-03`, `March`, `feb, mar`, `March through May`, `mar 2027` | month | those months, from today at the earliest. A month that runs past the listed dates is read only from the first unlisted day ("Rest of February" means Feb 16–28). A month that is already fully listed is re-read whole, since the user chose it on purpose. A month named without a year is its next occurrence, counting the current month. |
+| months with `refresh`: `refresh February` | month | the months named after `refresh`, whole, including days already listed |
+| `full`, `all`, `everything` | full | every listed date: today to the end of the month that holds the date 56 days out |
 | `YYYY-MM-DD` | full | today to that date |
-| a month: `2027-03`, `March`, `mar 2027`, `Sept-2027` | month | that month, from its 1st (or from today, if it is the current month) to its last day. A month named without a year is its next occurrence, counting the current month. |
 
-Dates are in Pacific time. If the script prints `ASK: ...` (a past date or month, or text it cannot read), ask the user rather than guess.
+Dates are in Pacific time. If the script prints `ASK: ...` (a past month, a typo, text it cannot read), ask the user rather than guess.
 
-**Full mode** is the refresh described in the rest of this file: every venue's rows are replaced. Set `meta.window_start` to the start, `meta.window_end` to the end and `meta.snapshot_date` to today.
+**Full mode** is the refresh described in the rest of this file: every venue's rows are replaced. Set `meta.window_start` to `start`, `meta.window_end` to `end` and `meta.snapshot_date` to today.
 
-**Month mode** refreshes only the focus range and keeps everything else. It is for extending the listings into a later month or redoing one month, without re-reading the whole window. The differences from full mode:
+**Month mode** prints `ranges=` (one or more `START..END` stretches), `window_end=`, `label=` and maybe `gap=` lines. It reads only the ranges and keeps everything else. The differences from full mode:
 
-- **Gap check first.** If the script prints `gap=FIRST..LAST`, the focus month does not join up with the current `meta.window_end`, and the days in the gap would end up inside the window with no listings. Ask the user whether to widen the range to start at `FIRST` (then read it as one range) or stop. Do not leave a gap silently.
-- **Read only the focus range.** In step 3 below, extract events dated inside the range; ignore the rest of the calendar. Later months often sit behind more "load more" clicks, a month selector or a month-specific URL, so page until the whole focus month is covered, and record in `fetch_notes` how you reached it if that was not obvious.
-- **Replace only the focus range.** In step 4, swap a venue's rows dated inside the range for the fresh ones, and leave its rows outside the range exactly as they are. The no-merge rule applies inside the range: a show there that is no longer on the calendar goes. For a venue that could not be read, keep its rows in the range as they are.
-- **Coverage still describes the whole window.** After merging, set a venue's `coverage` to `not read` or `partial` if that is how the focus month went (and say in `fetch_notes` that it concerns the focus month). Otherwise keep the previous value if it was `partial` or `not read` because of dates outside the focus month; if not, use `ok`, or `none listed` when the venue now has no rows at all.
-- **Meta:** set `meta.window_end` to the script's `window_end` (the later of the old end and the month's end), `meta.window_start` to today and `meta.snapshot_date` to today.
-- **Summary and commit** cover the focus month only (plus any past rows dropped), and the commit message is `Update <Month YYYY> listings`.
+- **Gap check first.** Each `gap=FIRST..LAST` is a stretch that would sit inside the window with no listings (the user picked March while listings stop at Feb 15, or picked February and April but not March). Ask the user whether to add each gap to the run or stop. Do not leave a gap silently. If they add it, rerun the script with the gap's month(s) included.
+- **Read only the ranges.** In step 3 below, extract events dated inside a range and ignore the rest of the calendar. Later months often sit behind more "load more" clicks, a month selector or a month-specific URL, so page until each range is covered, and record in `fetch_notes` how you reached it if that was not obvious.
+- **Replace only the ranges.** In step 4, swap a venue's rows dated inside a range for the fresh ones, and leave its other rows exactly as they are. The no-merge rule applies inside a range: a show there that is no longer on the calendar goes. For a venue that could not be read, keep its rows in the ranges as they are.
+- **Coverage still describes the whole window.** After merging, set a venue's `coverage` to `not read` or `partial` if that is how the ranges went (and say in `fetch_notes` which months it concerns). Otherwise keep the previous value if it was `partial` or `not read` because of dates outside the ranges; if not, use `ok`, or `none listed` when the venue now has no rows at all.
+- **Meta:** set `meta.window_end` to the script's `window_end` (never earlier than the old end), `meta.window_start` to today and `meta.snapshot_date` to today.
+- **Summary and commit** cover the ranges only (plus any past rows dropped), and the commit message is `Update listings for <label>`.
 
 In both modes every event you keep must fall inside the window, so drop rows dated before today.
 
@@ -57,8 +70,8 @@ In both modes every event you keep must fall inside the window, so drop rows dat
 Work through all of them, in order. There are about 50, so this takes a while; independent venues can be fetched in parallel (subagents are fine, but give each one this file's extraction and honesty rules, and merge their results yourself).
 
 1. **Read `fetch_notes` first.** It records how that calendar behaved last time: which URL actually has the list, whether a plain fetch works, whether it paginates or needs a "load more" click, what to skip. Follow it before improvising.
-2. **Fetch the calendar `url`.** Try a plain fetch (`curl -sL` with an ordinary browser User-Agent, or the fetch tool). If the page is rendered by JavaScript, paginated, or hides dates behind a "load more" control, use the browser tool: load the page, click or page through until the listing covers the whole window, then read it. If the venue needs a browser and the session has none, do not guess: keep what the plain fetch truly shows, mark the venue `partial`, and say why in `fetch_notes`.
-3. **Extract every public event in the range for this run** (the whole window, or the focus month): date, title (headliner or event name), supporting acts, door and show times, price, status.
+2. **Fetch the calendar `url`.** Try a plain fetch (`curl -sL` with an ordinary browser User-Agent, or the fetch tool). If the page is rendered by JavaScript, paginated, or hides dates behind a "load more" control, use the browser tool: load the page, click or page through until the listing covers every date this run reads, then read it. If the venue needs a browser and the session has none, do not guess: keep what the plain fetch truly shows, mark the venue `partial`, and say why in `fetch_notes`.
+3. **Extract every public event in the dates for this run** (the month-mode ranges, or the whole window in full mode): date, title (headliner or event name), supporting acts, door and show times, price, status.
    - Skip private events, workshops, master classes, student matinees and livestream-only shows.
    - Early and late sets of the same act on the same night are one row with both times in `time` (for example `7:00 / 9:30`).
    - Two genuinely different shows at one venue on one date stay as two rows. They must differ in title or time, because the validator rejects two rows with the same date, venue, title and time.
@@ -70,7 +83,7 @@ Work through all of them, in order. There are about 50, so this takes a while; i
      - `price`: free text as the venue shows it (`$25`, `$22–25`, `Free`), or `""`.
      - `status`: `""` when on sale; otherwise what the venue says (`Sold out`, `Cancelled`, `Postponed`, `Almost sold out`, `On sale Dec 16`, `Rescheduled from Oct 25`).
      - `unavailable`: `true` only when tickets cannot be bought (sold out, cancelled, postponed, off sale, sales ended), otherwise `false`. A note like `Almost sold out` is `false`.
-4. **Replace that venue's events** in `events.json` with the fresh list (in month mode, only its rows inside the focus range). Do not merge old and new rows for a venue you read successfully: if a show is no longer on the calendar, it goes.
+4. **Replace that venue's events** in `events.json` with the fresh list (in month mode, only its rows inside the ranges). Do not merge old and new rows for a venue you read successfully: if a show is no longer on the calendar, it goes.
    - **If the venue could not be read at all** (blocked, timed out, error page): keep its existing rows that are still in the window, set `coverage` to `"not read"`, and start `fetch_notes` with `NOT READ on <today's date>: <what happened>`, keeping any still-useful advice after it.
 5. **Update `fetch_notes`** whenever the calendar behaved differently from what the note says: new URL, new pagination, now needs a browser, now blocked, listings moved to a ticketing site. Update `url` too if the calendar has moved. Notes are instructions for the next run, so write what to do, not a diary.
 
@@ -140,7 +153,7 @@ Keep `genres.json` sorted by key, with the same formatting as the other data fil
 5. **Commit and push:**
    ```sh
    git add data/
-   git commit -m "Update listings through <window_end>"   # month mode: "Update <Month YYYY> listings"
+   git commit -m "Update listings for <label>"   # full mode: "Update listings through <window_end>"
    git push
    ```
    Follow the user's own rules for commit messages. The site redeploys a minute or two after the push; tell the user the live URL (`gh api repos/{owner}/{repo}/pages --jq .html_url`).

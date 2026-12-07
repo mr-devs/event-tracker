@@ -101,10 +101,13 @@ In [Claude Code](https://claude.com/claude-code), from the repo root:
 /update-shows
 ```
 
-This reads every venue's calendar, rewrites `data/events.json` and `data/venues.json` for a window from today through the end of the month eight weeks out, validates, shows a summary of what changed, then commits and pushes. Pages redeploys on push. To choose the end of the window yourself:
+This asks which months to search, suggesting the next three that are not fully listed yet (for example the rest of February, then March and April), and reads only those dates from each venue's calendar. It then updates `data/events.json` and `data/venues.json`, validates, shows a summary of what changed, and commits and pushes. Pages redeploys on push. Dates already listed are not re-read unless you ask. You can also name the months up front, re-read a month that is already listed, or refresh everything:
 
 ```
-/update-shows 2027-03-31
+/update-shows March
+/update-shows feb, mar
+/update-shows refresh January
+/update-shows full
 ```
 
 Many calendars are rendered with JavaScript or paginate, so the session needs a browser tool (the Playwright or Chrome integration) to read them fully. Without one, those venues are recorded as `partial` or `not read` rather than guessed. The full procedure is in `.claude/skills/update-shows/SKILL.md`.
