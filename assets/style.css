@@ -14,8 +14,6 @@ details{margin:0 0 14px;border:1px solid var(--line);border-radius:10px;backgrou
 summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:14px}summary span{color:var(--mut);font-weight:400}
 .about{padding:2px 16px 14px;display:grid;gap:14px 32px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);font-size:14px}
 .about h2{font:600 12px/1 var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0 0 8px}
-.venues{list-style:none;margin:0;padding:0;columns:2;font-size:13.5px;column-gap:20px}.venues li{display:flex;align-items:baseline;gap:7px;padding:2px 0;break-inside:avoid}
-.venues span{margin-left:auto;color:var(--mut);font-variant-numeric:tabular-nums}.venues a{text-decoration-color:var(--line);text-underline-offset:3px}
 .notes{margin:0;padding-left:18px;color:var(--mut)}.notes li{margin:0 0 5px}.notes b{color:var(--ink);font-weight:600}
 i{flex:none;display:inline-block;width:8px;height:8px;border-radius:50%}
 @media (max-width:760px){.about{grid-template-columns:1fr}}
@@ -74,10 +72,6 @@ i.dwn{border-radius:0;clip-path:polygon(0 0,100% 0,50% 100%)}
 i.dia{border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 i.plus{border-radius:0;clip-path:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%)}
 i.ring{background:transparent;box-shadow:inset 0 0 0 3px var(--c,var(--mut))}
-.legend{list-style:none;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut)}
-.legend li{display:inline-flex;align-items:center;gap:6px}
-.venues div{min-width:0}.venues small{color:var(--mut);font-size:12.5px}
-@media (min-width:761px){.about{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
 @media (max-width:900px){
  .bar{position:static}tr.day th{top:0}
 }
@@ -152,4 +146,37 @@ tr.ev.hl td.h{box-shadow:inset 3px 0 0 var(--acc)}
 @media (max-width:1100px){
  tr.ev.hl{box-shadow:inset 3px 0 0 var(--acc)}tr.ev.hl td.h{box-shadow:none}
  .act{width:30px;height:26px}
+}
+
+/* Venues and notes panel: venues grouped by area with a bar per venue, notes in two short lists */
+.about{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px 40px;padding:4px 20px 18px}
+.about-lead{margin:-2px 0 14px;color:var(--mut);font-size:13.5px}
+.areas{border-top:1px solid var(--line)}
+.area{margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.area summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 28% 10.5em;align-items:center;gap:12px;padding:10px 4px;font-weight:400}
+.area summary::-webkit-details-marker{display:none}
+.area summary:hover{background:var(--band)}
+.area .an{display:flex;align-items:center;gap:8px;min-width:0;color:var(--ink);font:600 15px/1.2 var(--display)}
+.area .an::before{content:"";flex:none;width:6px;height:6px;margin:0 4px 0 2px;border:solid var(--mut);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .15s}
+.area[open] .an::before{transform:rotate(45deg)}
+.area summary .vbar b{background:var(--acc);opacity:.55}
+.area summary small{text-align:right;font-size:12.5px;color:var(--mut);white-space:nowrap}
+.area .vbars{columns:2 250px;column-gap:32px;padding:2px 4px 12px 26px}
+.area .vbars li{break-inside:avoid}
+.vbars{list-style:none;margin:0;padding:0;font-size:13.5px}
+.vbars li{display:grid;grid-template-columns:minmax(0,1fr) 22% 4.2em;align-items:center;gap:10px;padding:3px 0}
+.vbars .vn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbars a{text-decoration:none}.vbars a:hover{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.vbars small{color:var(--mut);font-size:12px}
+.vbar{height:8px;border-radius:4px;background:var(--band);overflow:hidden}
+.vbar b{display:block;height:100%;border-radius:4px;background:var(--c,var(--acc))}
+.vc{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.vbars li.zero .vc{font-size:11.5px;white-space:nowrap}
+.vbars li.zero .vn{color:var(--mut)}
+.about-notes h2+.notes{margin-bottom:18px}
+.about-notes .notes li{margin:0 0 7px}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+@media (max-width:600px){
+ .area summary{grid-template-columns:minmax(0,1fr) auto}.area summary .vbar{display:none}
+ .area .vbars{padding-left:4px}
 }

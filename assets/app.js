@@ -416,6 +416,14 @@
     return tr;
   }
 
+  /* Sort [name, …] pairs alphabetically, ignoring a leading "The", with Other and Unknown last. */
+  var LAST = { Other: 1, Unknown: 2 };
+  function sortName(n) { return String(n).replace(/^the\s+/i, ''); }
+  function byName(a, b) {
+    return (LAST[a[0]] || 0) - (LAST[b[0]] || 0) ||
+      sortName(a[0]).localeCompare(sortName(b[0]), 'en', { sensitivity: 'base', numeric: true });
+  }
+
   function fillSelect(id, entries) {
     var sel = $(id);
     entries.forEach(function (x) { sel.appendChild(el('option', { value: x[0] }, x[1])); });
@@ -451,47 +459,71 @@
       aboutBtn.setAttribute('aria-expanded', String(!about.hidden));
     });
 
-    /* Venues and notes */
-    var vlist = $('venues');
-    venues.forEach(function (v) {
-      var n = byVenue.get(v.name) || 0;
-      var label = n ? String(n) : (v.coverage === 'not read' ? 'not read' : 'none');
-      vlist.appendChild(el('li', null, dot(v.name, v.area), el('div', null, extLink(v.url, v.name), v.city ? el('small', null, ' ' + v.city) : null), el('span', null, label)));
-    });
+    /* Venues and notes: venues grouped by area, busiest area first, each with a bar for its
+       upcoming shows in the venue's own colour; then two short lists of notes. */
+    var maxCount = Math.max.apply(null, venues.map(function (v) { return byVenue.get(v.name) || 0; }).concat([1]));
+    var areaBox = $('areas');
+    var areaGroups = areas.map(function (a) {
+      var list = venues.filter(function (v) { return v.area === a; });
+      return { area: a || 'Other', venues: list, total: list.reduce(function (n, v) { return n + (byVenue.get(v.name) || 0); }, 0) };
+    }).filter(function (g) { return g.venues.length; })
+      .sort(function (x, y) { return y.total - x.total || String(x.area).localeCompare(String(y.area)); });
+    var ZERO = { 'not read': 'not read', 'partial': 'partly read', 'none listed': 'none listed' };
+    var maxArea = Math.max.apply(null, areaGroups.map(function (g) { return g.total; }).concat([1]));
+    /* Each area folds away behind its summary row (all closed at first); the row keeps a bar for
+       the area's total so the overview still reads at a glance. */
+    areaGroups.forEach(function (g) {
+        var ol = el('ol', { class: 'vbars' });
+        g.venues.slice().sort(function (x, y) {
+          return (byVenue.get(y.name) || 0) - (byVenue.get(x.name) || 0) || byName([x.name], [y.name]);
+        }).forEach(function (v) {
+          var n = byVenue.get(v.name) || 0;
+          var bar = el('span', { class: 'vbar', 'aria-hidden': 'true' },
+            el('b', { style: 'width:' + (100 * n / maxCount).toFixed(1) + '%;--c:hsl(' + hue(v.name) + ' 55% 52%)' }));
+          ol.appendChild(el('li', n ? null : { class: 'zero' },
+            el('span', { class: 'vn', title: v.name + (v.city ? ', ' + v.city : '') }, extLink(v.url, v.name), v.city && v.city !== g.area ? el('small', null, ' ' + v.city) : null),
+            bar,
+            el('span', { class: 'vc' }, n ? String(n) : (ZERO[v.coverage] || '0'))));
+        });
+        var playing = g.venues.filter(function (v) { return byVenue.get(v.name); }).length;
+        areaBox.appendChild(el('details', { class: 'area' },
+          el('summary', null,
+            el('span', { class: 'an' }, shapeDot(g.area, 'var(--ink)'), g.area),
+            el('span', { class: 'vbar', 'aria-hidden': 'true' }, el('b', { style: 'width:' + (100 * g.total / maxArea).toFixed(1) + '%' })),
+            el('small', null, plural(g.total, 'show') + ' \u00b7 ' + plural(playing, 'venue'))),
+          ol));
+      });
+    var leadShows = areaGroups.reduce(function (n, g) { return n + g.total; }, 0);
+    var leadVenues = venues.filter(function (v) { return byVenue.get(v.name); }).length;
+    $('about-lead').textContent = plural(leadShows, 'upcoming show') + ' at ' + plural(leadVenues, 'venue') + ', grouped by area. The shape by each area\u2019s name is the one its venues get in the table.';
 
-    var legend = $('legend');
-    areas.forEach(function (a) { legend.appendChild(el('li', null, shapeDot(a, 'var(--mut)'), a)); });
-
-    var notes = $('notes');
-    function note(label, text) { notes.appendChild(el('li', null, label ? el('b', null, label) : null, text)); }
+    function note(list, label, text) { $(list).appendChild(el('li', null, label ? el('b', null, label) : null, text)); }
     function named(cov) { return venues.filter(function (v) { return v.coverage === cov; }).map(function (v) { return v.name; }); }
+    note('notes-use', 'Tickets', ' searches Google for that show. Buy from the venue or its official seller where you can.');
+    note('notes-use', 'Share', ' sends the show\u2019s details and a link back to it.');
+    note('notes-use', 'Calendar', ' adds the show to Google Calendar or downloads an .ics file. Shows get three hours unless the listing gives an end; with no time listed, it is an all-day event.');
+    note('notes-use', 'Links:', ' an act\u2019s name searches Google for it; a venue\u2019s name opens its calendar.');
+    note('notes-use', 'Dots:', ' the colour marks the venue and the shape marks its area.');
+
+    note('notes-data', null, 'Gathered from each venue\u2019s own calendar' + (meta.snapshot_date ? ', last updated ' + fullDate(meta.snapshot_date) : '') + '. Listings change, so check the venue before buying.');
+    note('notes-data', null, 'Times are PM unless marked.');
+    note('notes-data', 'Genre', ' is the venue\u2019s own label where it gives one, otherwise a best guess. Unknown means nothing reliable turned up; n/a means not music. The Genre filter groups labels into families, and a show can sit in more than one.');
     var unread = named('not read'), empty = named('none listed'), partial = named('partial');
-    if (unread.length) note('Not read:', ' ' + joinAnd(unread) + ' could not be read at the last update, so ' + (unread.length === 1 ? 'its' : 'their') + ' listings may be missing or out of date.');
-    if (empty.length) note('None listed:', ' ' + joinAnd(empty) + ' showed no upcoming events on ' + (empty.length === 1 ? 'its' : 'their') + ' own ' + (empty.length === 1 ? 'calendar' : 'calendars') + ' (out of season, or nothing posted yet).');
-    if (partial.length) note('Partial:', ' ' + joinAnd(partial) + ' could only be read in part, so some dates may be missing.');
-    note('Genre', ' comes from the venue’s own label where it gives one and is otherwise a best-effort classification. Unknown means nothing reliable turned up; non-music events show n/a. The Genre filter groups these labels into broad families, and a show can sit in more than one.');
-    note(null, 'Venue names link to the venue’s calendar. Headliners and supporting acts link to a Google search for that name. Dot colour marks the venue and dot shape marks its area.');
-    note('Tickets', ' opens a Google search for tickets to that show; it does not pick a seller. Buy from the venue or its official ticketing partner where you can.');
-    note('Share', ' sends the show’s details and a link that opens this page at that show.');
-    note('Calendar', ' adds a show to Google Calendar or downloads an .ics file for Apple Calendar or Outlook. Shows get three hours unless the listing gives an end time; when no time can be read, it becomes an all-day event.');
-    note(null, 'Times are PM unless marked. Listings change, so check the venue before buying.');
+    if (empty.length) note('notes-data', 'None listed:', ' ' + joinAnd(empty) + ' had nothing upcoming on ' + (empty.length === 1 ? 'its' : 'their') + ' own calendar (out of season, or not posted yet).');
+    if (unread.length) note('notes-data', 'Not read:', ' ' + joinAnd(unread) + ' could not be read at the last update, so ' + (unread.length === 1 ? 'its' : 'their') + ' listings may be missing or out of date.');
+    if (partial.length) note('notes-data', 'Partly read:', ' ' + joinAnd(partial) + ' could only be read in part, so some dates may be missing.');
 
-    /* Filters */
+    /* Filters: options in alphabetical order (venues ignoring a leading "The"), with the
+       catch-all Other and Unknown at the end. */
+    function counted(m) { return Array.from(m.entries()).sort(byName).map(function (x) { return [x[0], x[0] + ' (' + x[1] + ')']; }); }
     fillSelect('fv', venues.filter(function (v) { return byVenue.has(v.name); })
+      .sort(function (a, b) { return byName([a.name], [b.name]); })
       .map(function (v) { return [v.name, v.name + (v.city ? ', ' + v.city : '') + ' (' + byVenue.get(v.name) + ')']; }));
-    var areaOrder = (meta.areas || []).filter(function (a) { return byArea.has(a); });
-    byArea.forEach(function (_, a) { if (areaOrder.indexOf(a) < 0) areaOrder.push(a); });
-    fillSelect('fa', areaOrder.sort(function (a, b) { return byArea.get(b) - byArea.get(a); })
-      .map(function (a) { return [a, a + ' (' + byArea.get(a) + ')']; }));
-    fillSelect('ft', Array.from(byType.entries()).sort(function (a, b) { return b[1] - a[1]; })
-      .map(function (x) { return [x[0], x[0] + ' (' + x[1] + ')']; }));
-
+    fillSelect('fa', counted(byArea));
+    fillSelect('ft', counted(byType));
     var byFam = new Map();
     shown.forEach(function (e) { genreFamilies(e.genre).forEach(function (f) { byFam.set(f, (byFam.get(f) || 0) + 1); }); });
-    var last = { Other: 1, Unknown: 2 };
-    fillSelect('fg', Array.from(byFam.entries())
-      .sort(function (a, b) { return (last[a[0]] || 0) - (last[b[0]] || 0) || b[1] - a[1]; })
-      .map(function (x) { return [x[0], x[0] + ' (' + x[1] + ')']; }));
+    fillSelect('fg', counted(byFam));
 
     var months = Array.from(new Set(shown.map(function (e) { return e.date.slice(0, 7); }))).sort();
     var multiYear = new Set(months.map(function (m) { return m.slice(0, 4); })).size > 1 && months.length > 12;
