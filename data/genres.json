@@ -139,6 +139,10 @@
   "genre": "Southern rock",
   "source": "seed events.json"
  },
+ "Alt Bloom": {
+  "genre": "Pop",
+  "source": "venue label (cafedunord.com show page)"
+ },
  "Alvie & The Breakfast Pigs": {
   "genre": "Garage punk",
   "source": "https://alvieandthebreakfastpigs.bandcamp.com (Bandcamp tags)"
@@ -147,9 +151,17 @@
   "genre": "Blues / jazz",
   "source": "seed events.json"
  },
+ "Amanda Magaña": {
+  "genre": "Neo-soul / jazz / R&B",
+  "source": "https://www.sfjazz.org/tickets/productions/26-27/amanda-magana/ meta description"
+ },
  "Amigo the Devil (solo)": {
   "genre": "Dark folk",
   "source": "seed events.json"
+ },
+ "Amira Elfeky": {
+  "genre": "Nu-metal / goth rock",
+  "source": "AllMusic artist bio (alternative and nu metal with goth flair)"
  },
  "An American Jazz Legend: Richard Howell": {
   "genre": "Jazz",
@@ -187,6 +199,10 @@
   "genre": "Hip-hop",
   "source": "seed events.json"
  },
+ "Andrea Bejar": {
+  "genre": "Indie folk / bolero",
+  "source": "https://catalystclub.com/event/andrea-bejar/the-catalyst-atrium/santa-cruz-california/ (bio: indie folk and vintage bolero)"
+ },
  "Andrés Miguel Cervantes": {
   "genre": "Country / folk",
   "source": "Ivy Room calendar (VenuePilot) genre label"
@@ -207,6 +223,10 @@
   "genre": "Experimental / math rock",
   "source": "seed events.json"
  },
+ "Anna Shoemaker": {
+  "genre": "Alt-pop / indie pop",
+  "source": "Shazam artist bio (alt-pop); Oakland Post (indie pop)"
+ },
  "Anna von Hausswolff": {
   "genre": "Experimental / gothic",
   "source": "seed events.json"
@@ -223,6 +243,10 @@
   "genre": "Hawaiian / reggae pop",
   "source": "seed events.json"
  },
+ "April & Monroe Grisman": {
+  "genre": "Americana / soul",
+  "source": "https://sweetwatermusichall.org/event/april-monroe-grisman-the-beautiful-hang-gang/ (bio)"
+ },
  "Arturo Sandoval": {
   "genre": "Latin jazz",
   "source": "Yoshi's event page bio"
@@ -235,9 +259,21 @@
   "genre": "Jazz / Carnatic",
   "source": "seed events.json"
  },
+ "Asaf Avidan": {
+  "genre": "Folk / blues singer-songwriter",
+  "source": "artist bio on theindependentsf.com event page"
+ },
+ "Ashe": {
+  "genre": "Indie pop",
+  "source": "act bio on thecastro.com event page ('indie-pop')"
+ },
  "Atlanta Rhythm Section & Pure Prairie League": {
   "genre": "Southern / country rock",
   "source": "seed events.json"
+ },
+ "Attacca Quartet": {
+  "genre": "Classical / contemporary",
+  "source": "calperformances.org genre badge (Orchestra & Chamber Music); program of John Adams quartets"
  },
  "Attacca Quartet with Caroline Shaw": {
   "genre": "Classical / contemporary",
@@ -258,6 +294,10 @@
  "BITE 30 Year Anniversary Celebration": {
   "genre": "Punk",
   "source": "venue's DICE listing: 'FREE PUNK SHOW'"
+ },
+ "BROOKE ALEXX": {
+  "genre": "Pop",
+  "source": "venue label (cafedunord.com show page)"
  },
  "Baby Jane (Winter Forever Tour)": {
   "genre": "Gothic house / witch house",
@@ -311,6 +351,10 @@
   "genre": "Bossa nova",
   "source": "seed events.json"
  },
+ "Bella Poarch": {
+  "genre": "Dark pop",
+  "source": "Last Gang Records album description (dark-pop); Apple Music: Pop"
+ },
  "Bella Rayne Band": {
   "genre": "Americana",
   "source": "seed events.json"
@@ -327,9 +371,17 @@
   "genre": "Blues rock",
   "source": "seed events.json"
  },
+ "Big D and the Kids Table": {
+  "genre": "Ska punk",
+  "source": "en.wikipedia.org/wiki/Big_D_and_the_Kids_Table infobox; 924 Gilman Showslinger page calls the bill ska"
+ },
  "Big Sandy & His Fly-Rite Boys": {
   "genre": "Rockabilly / country",
   "source": "Ivy Room calendar (VenuePilot) genre label"
+ },
+ "Billy Childs Quintet": {
+  "genre": "Jazz",
+  "source": "https://www.sfjazz.org/tickets/productions/26-27/billy-childs-quintet/"
  },
  "Blake Pouliot, violin; Henry Kramer, piano: Follow the Lieder": {
   "genre": "Classical",
@@ -338,6 +390,10 @@
  "Bloodsugar": {
   "genre": "Alt-rock / grunge",
   "source": "act bio on the show's moesalley.com event page"
+ },
+ "Blue October": {
+  "genre": "Alternative rock",
+  "source": "https://en.wikipedia.org/wiki/Blue_October (infobox: alternative rock, art rock, post-grunge)"
  },
  "Bob O'Neill's Absent Minds": {
   "genre": "Rock",
@@ -423,6 +479,10 @@
   "genre": "Brass / holiday",
   "source": "seed events.json"
  },
+ "Caroline Rose": {
+  "genre": "Indie pop / rock",
+  "source": "https://en.wikipedia.org/wiki/Caroline_Rose"
+ },
  "Cayuga Jazz Band": {
   "genre": "Jazz / swing",
   "source": "act description on thecrepeplace.com show listing"
@@ -438,6 +498,14 @@
  "Charles Altura / Jeremy Pelt All-Star Band (Miner Auditorium)": {
   "genre": "Jazz",
   "source": "seed events.json"
+ },
+ "Charlie Hunter & Ella Feingold": {
+  "genre": "Jazz / funk guitar",
+  "source": "https://www.kuumbwajazz.org/calendar/charlie-hunter-ella-feingold-700-pm/ (bio: funk, jazz, soul guitar duo)"
+ },
+ "Charlie Hunter & Ella Feingold Trio": {
+  "genre": "Funk / jazz / soul",
+  "source": "https://www.sfjazz.org/tickets/productions/26-27/charlie-hunter-ella-feingold-trio/ (rooted in funk, jazz, soul)"
  },
  "Charlie Starr (Acoustic Tour 2027)": {
   "genre": "Acoustic Southern rock",
@@ -511,6 +579,10 @@
   "genre": "Phish tribute",
   "source": "seed events.json"
  },
+ "Ciaran": {
+  "genre": "Alt-R&B / alt-pop",
+  "source": "The Fader and The Line of Best Fit on Ciaran's (ex-Brockhampton Bearface) album Roisin, 2026"
+ },
  "Cimafunk: New Year's Eve (Miner Auditorium)": {
   "genre": "Afro-Cuban funk",
   "source": "seed events.json"
@@ -531,6 +603,18 @@
   "genre": "Classical",
   "source": "meyhousejazz.com listing"
  },
+ "Claud": {
+  "genre": "Indie pop / bedroom pop",
+  "source": "Wikipedia Claud (singer) (bedroom pop); Qobuz (indie pop)"
+ },
+ "Claudia Villela & Romero Lubambo": {
+  "genre": "Brazilian jazz",
+  "source": "https://www.kuumbwajazz.org/calendar/claudia-villela-romero-lubambo/ (bio)"
+ },
+ "Cloud Nothings": {
+  "genre": "Indie rock",
+  "source": "https://en.wikipedia.org/wiki/Cloud_Nothings"
+ },
  "Club Vice with DJ Mr. White": {
   "genre": "DJ / dance",
   "source": "seed events.json"
@@ -538,6 +622,10 @@
  "Coco Montoya": {
   "genre": "Blues",
   "source": "seed events.json"
+ },
+ "Codefendants": {
+  "genre": "Punk / hip-hop",
+  "source": "artist bio on theindependentsf.com event page (punk collective blending alternative, hip hop and rock)"
  },
  "Com Truise b2b Matthew Dear": {
   "genre": "Electronic / synthwave",
@@ -558,6 +646,10 @@
  "Cris Williamson: Greatest Hits": {
   "genre": "Singer-songwriter",
   "source": "seed events.json"
+ },
+ "Cut Worms": {
+  "genre": "Rock",
+  "source": "venue label (cafedunord.com show page)"
  },
  "Cyrus Chestnut plays A Charlie Brown Christmas (Miner Auditorium)": {
   "genre": "Jazz",
@@ -603,6 +695,10 @@
   "genre": "Pop / hyperpop",
   "source": "seed events.json"
  },
+ "Danish String Quartet": {
+  "genre": "Classical",
+  "source": "calperformances.org genre badge (Orchestra & Chamber Music)"
+ },
  "Dark Star Orchestra": {
   "genre": "Grateful Dead tribute",
   "source": "goldenstatetheatre.com/shows/dark-star-orchestra/ (venue description)"
@@ -639,9 +735,17 @@
   "genre": "Jazz",
   "source": "act description on thecrepeplace.com show listing"
  },
+ "DeathbyRomy": {
+  "genre": "Alternative",
+  "source": "venue label (Rickshaw Stop calendar)"
+ },
  "Deep N Dark 100 Dance Party": {
   "genre": "DJ / dance",
   "source": "rickshawstop.com calendar genre label"
+ },
+ "Deerhoof": {
+  "genre": "Experimental indie rock",
+  "source": "artist bio on GAMH's See Tickets event page"
  },
  "Deltron 3030 performing Deltron 3030": {
   "genre": "Hip-hop",
@@ -650,6 +754,10 @@
  "Demola the Violinist": {
   "genre": "Afrobeats violin",
   "source": "seed events.json"
+ },
+ "Devvy Dub": {
+  "genre": "Alternative",
+  "source": "venue label (cafedunord.com show page)"
  },
  "Dig It! Funk Night": {
   "genre": "Funk",
@@ -687,6 +795,10 @@
   "genre": "Power metal",
   "source": "seed events.json"
  },
+ "Dumpstaphunk": {
+  "genre": "New Orleans funk-fusion",
+  "source": "Guild Theatre show page GENRE label (guildtheatre.com/shows/dumpstaphunk-21-feb)"
+ },
  "Earlybirds Club": {
   "genre": "Pop dance party",
   "source": "seed events.json"
@@ -711,6 +823,10 @@
   "genre": "Indie rock",
   "source": "guildtheatre.com event page GENRE line"
  },
+ "El David Aguilar": {
+  "genre": "Singer-songwriter (Mexican folk / pop)",
+  "source": "https://www.sfjazz.org/tickets/productions/26-27/el-david-aguilar/ meta description"
+ },
  "El Vez & the Centuries: Merry Mex-mas 2026": {
   "genre": "Latin rock / rockabilly",
   "source": "seed events.json"
@@ -726,6 +842,10 @@
  "Electric Feels: Indie Rock + Electronic Dance Party": {
   "genre": "Indie / electronic",
   "source": "seed events.json"
+ },
+ "Elefante": {
+  "genre": "Rock en español / pop rock",
+  "source": "Wikipedia Elefante (Mexican band): alternative rock and pop rock"
  },
  "Elephant Stone": {
   "genre": "Psychedelic rock",
@@ -767,6 +887,10 @@
   "genre": "Emo",
   "source": "seed events.json"
  },
+ "Empress Of": {
+  "genre": "Synth-pop",
+  "source": "artist bio on theindependentsf.com event page"
+ },
  "EnSPirits Holiday: A Celebration of Groove & Soul": {
   "genre": "Soul / funk",
   "source": "meyhousejazz.com listing description"
@@ -775,6 +899,10 @@
   "genre": "Folk punk",
   "source": "seed events.json"
  },
+ "Everyone Orchestra": {
+  "genre": "Improvised jam",
+  "source": "https://sweetwatermusichall.org/event/everyone-orchestra-directed-by-matt-butler-feat-steve-adams-holly-bowling-natalie-cressman-lebo-vicki-randle-more/ (bio)"
+ },
  "FLO: Therapy At The Club Tour": {
   "genre": "R&B",
   "source": "seed events.json"
@@ -782,6 +910,10 @@
  "Falco & Book Play Garcia": {
   "genre": "Jerry Garcia tribute",
   "source": "Sweetwater Music Hall event page"
+ },
+ "Fang": {
+  "genre": "Punk / hardcore",
+  "source": "ivyroom.com VenuePilot 'genre -' line and tags"
  },
  "Fangs on Fur": {
   "genre": "Darkwave / deathrock",
@@ -810,6 +942,10 @@
  "Finians Call Holiday Party": {
   "genre": "Irish folk",
   "source": "band blurb on oplhmb.com ('Dubliners and Pogues tunes')"
+ },
+ "Fink": {
+  "genre": "Singer-songwriter / trip-hop",
+  "source": "https://www.allmusic.com/artist/mn0001723862"
  },
  "Fireworks (Gospel 15-Year Anniversary)": {
   "genre": "Pop punk",
@@ -915,6 +1051,10 @@
   "genre": "DJ / dance",
   "source": "seed events.json"
  },
+ "Gabriel Jacoby": {
+  "genre": "R&B / soul / funk",
+  "source": "NME The Cover profile (American R&B artist; R&B, funk, soul)"
+ },
  "Gadan": {
   "genre": "Celtic fusion",
   "source": "seed events.json"
@@ -935,9 +1075,17 @@
   "genre": "Electro-pop",
   "source": "seed events.json"
  },
+ "Gibby Haynes": {
+  "genre": "Noise rock / psychedelic punk",
+  "source": "Butthole Surfers catalog show (GAMH See Tickets page); Butthole Surfers Wikipedia genres (punk, noise rock, neo-psychedelia)"
+ },
  "Gimme Gimme Disco": {
   "genre": "ABBA / disco dance party",
   "source": "show title/subtitle on the Felton Music Hall Prekindle listing"
+ },
+ "Girl Ultra": {
+  "genre": "Latin R&B / indie pop",
+  "source": "catalystclub.com event tagline and bio"
  },
  "Glee Night (Club 90's)": {
   "genre": "Pop",
@@ -1023,6 +1171,10 @@
   "genre": "California country",
   "source": "act description on thecrepeplace.com show listing"
  },
+ "Here We Go Magic": {
+  "genre": "Indie rock",
+  "source": "https://en.wikipedia.org/wiki/A_Different_Ship"
+ },
  "Holiday Musicale (Memorial Church)": {
   "genre": "Choral / classical",
   "source": "seed events.json"
@@ -1039,6 +1191,14 @@
   "genre": "Indie folk",
   "source": "seed events.json"
  },
+ "Horse Vision": {
+  "genre": "Indie",
+  "source": "venue label (thechapelsf.com)"
+ },
+ "Hot Freaks": {
+  "genre": "Pop",
+  "source": "venue label (cafedunord.com show page)"
+ },
  "Hot Laundry": {
   "genre": "Garage soul / rock and roll",
   "source": "Ivy Room calendar (VenuePilot) genre label"
@@ -1054,6 +1214,10 @@
  "House of Heavy": {
   "genre": "Nu metal / metalcore",
   "source": "venue event page on prekindle.com"
+ },
+ "Howie Day": {
+  "genre": "Pop rock / singer-songwriter",
+  "source": "https://www.allmusic.com/artist/howie-day-mn0000233147"
  },
  "Hunxho": {
   "genre": "Hip-hop / R&B",
@@ -1087,17 +1251,33 @@
   "genre": "German hip-hop",
   "source": "https://www.deutschland.de/en/topic/culture/german-music-rapper-ikkimel; Shazam/Apple Music Hip-Hop/Rap"
  },
+ "International Guitar Night": {
+  "genre": "Acoustic guitar",
+  "source": "IGN tour listings (e.g. lensic.org/events/international-guitar-night/); Stanford Live tag Global"
+ },
  "Interplanetary Criminal": {
   "genre": "UK garage",
   "source": "https://mixmag.net/feature/interplanetary-criminal-ukg-garage-mix-impact"
+ },
+ "Into It Over It": {
+  "genre": "Emo / indie rock",
+  "source": "Wikipedia (Into It. Over It.: indie rock band, emo revival)"
  },
  "Isaiah J. Thompson: A Guaraldi Holiday": {
   "genre": "Jazz",
   "source": "seed events.json"
  },
+ "J. S. Bach's St. Matthew Passion: Monteverdi Choir; English Baroque Soloists; Masaaki Suzuki, conductor": {
+  "genre": "Early music / choral",
+  "source": "calperformances.org genre badge (Early Music) and event page"
+ },
  "JD McPherson: SOCKS, A Rock N Roll Christmas Tour": {
   "genre": "Rock & roll / rockabilly",
   "source": "seed events.json"
+ },
+ "Jack Kays": {
+  "genre": "Alternative / punk",
+  "source": "artist bio on theindependentsf.com event page (punk, folk, alternative and hip-hop influences)"
  },
  "Jackie Evans and Marie Dresselhuis": {
   "genre": "Singer-songwriter",
@@ -1106,6 +1286,10 @@
  "Jackie Greene": {
   "genre": "Americana / roots",
   "source": "Sweetwater Music Hall event page"
+ },
+ "Jai Uttal & The Pagan Love Orchestra": {
+  "genre": "Spiritual",
+  "source": "https://thefreight.org/shows/ genre label"
  },
  "Jake Shimabukuro": {
   "genre": "Ukulele / instrumental",
@@ -1118,6 +1302,10 @@
  "Jam and the Buttered Biscuits": {
   "genre": "Blues / funk rock",
   "source": "act description on thecrepeplace.com show listing"
+ },
+ "James Marriott": {
+  "genre": "Indie rock",
+  "source": "AllMusic artist bio; Wikipedia James Marriott (musician)"
  },
  "Jamie xx (New Year's Eve)": {
   "genre": "Electronic",
@@ -1135,6 +1323,14 @@
   "genre": "Grateful Dead tribute / funk",
   "source": "venue tagline on catalystclub.com/events/"
  },
+ "Jazz at Lincoln Center Orchestra": {
+  "genre": "Jazz",
+  "source": "Stanford Live API tag 'Jazz & Blues'"
+ },
+ "Jazz at Lincoln Center Orchestra with Wynton Marsalis": {
+  "genre": "Jazz",
+  "source": "calperformances.org genre badge (Jazz)"
+ },
  "Jazz on the Rocks": {
   "genre": "Jazz",
   "source": "seed events.json"
@@ -1146,6 +1342,10 @@
  "Jeff Cotton's Gin Joint": {
   "genre": "Roots rock / Americana",
   "source": "seed events.json"
+ },
+ "Jeffrey Halford and The Healers": {
+  "genre": "Americana",
+  "source": "https://sweetwatermusichall.org/event/jeffrey-halford-and-the-healers/ (bio: Euro-Americana charts)"
  },
  "Jenny Scheinman Quintet (Joe Henderson Lab)": {
   "genre": "Jazz / Americana",
@@ -1163,6 +1363,10 @@
   "genre": "Folk / singer-songwriter",
   "source": "act description on thecrepeplace.com show listing"
  },
+ "Jess Williamson": {
+  "genre": "Indie country",
+  "source": "https://moesalley.com/tm-event/folkyeah-presents-jess-williamson/ (bio: modern take on country music)"
+ },
  "Jesse Cook": {
   "genre": "Nuevo flamenco",
   "source": "seed events.json"
@@ -1170,6 +1374,10 @@
  "Jim E. Brown": {
   "genre": "Comedic pop / spoken word",
   "source": "seed events.json"
+ },
+ "Joan Osborne": {
+  "genre": "Rock / soul",
+  "source": "https://goldenstatetheatre.com/shows/joan-osborne/"
  },
  "Jodeci: 35th Anniversary Tour of Forever My Lady": {
   "genre": "R&B",
@@ -1223,6 +1431,10 @@
   "genre": "Folk",
   "source": "venue label (cafedunord.com show page)"
  },
+ "Joyce Wrice": {
+  "genre": "R&B",
+  "source": "https://en.wikipedia.org/wiki/Joyce_Wrice"
+ },
  "Jug Band Jam hosted by The Trolley Drops Jug Band": {
   "genre": "Jug band",
   "source": "show title on thecrepeplace.com"
@@ -1246,6 +1458,10 @@
  "Kamasi Washington: KEXP Yule Benefit": {
   "genre": "Jazz",
   "source": "seed events.json"
+ },
+ "Kandace Springs": {
+  "genre": "Soul jazz",
+  "source": "https://www.sfjazz.org/tickets/productions/26-27/kandace-springs/ ('Soul-Jazz' tag, meta description)"
  },
  "Kassa Overall (Joe Henderson Lab)": {
   "genre": "Jazz / hip-hop",
@@ -1274,6 +1490,10 @@
  "Kenny Garrett (Miner Auditorium)": {
   "genre": "Jazz",
   "source": "seed events.json"
+ },
+ "Kentucky Mule": {
+  "genre": "Alt-country",
+  "source": "thecrepeplace.com show listing bio"
  },
  "Kilowatt Holiday Formal": {
   "genre": "DJ / dance",
@@ -1315,6 +1535,10 @@
   "genre": "Hard rock / glam metal",
   "source": "seed events.json"
  },
+ "L.A.B": {
+  "genre": "Rock",
+  "source": "venue label (cafedunord.com show page)"
+ },
  "LOTUS": {
   "genre": "Jam / electronic",
   "source": "https://www.jambase.com/article/lotus-tour-dates-winter-2027"
@@ -1323,9 +1547,21 @@
   "genre": "Shoegaze",
   "source": "seed events.json"
  },
+ "LUNA Lab@10: Celebrating a Decade of Young Composers with Missy Mazzoli and Ellen Reid": {
+  "genre": "New music / contemporary classical",
+  "source": "calperformances.org genre badge (New Music)"
+ },
  "La Reezy (Skiddle Bandana Tour)": {
   "genre": "Hip-hop",
   "source": "seed events.json"
+ },
+ "La Roux": {
+  "genre": "Synth-pop",
+  "source": "https://en.wikipedia.org/wiki/La_Roux (infobox: synth-pop, new wave)"
+ },
+ "LabRats Play J Dilla": {
+  "genre": "Jazz / hip-hop fusion",
+  "source": "https://www.sfjazz.org/tickets/productions/26-27/labrats-play-j-dilla/ meta description"
  },
  "Labiahead (night 1 of 2)": {
   "genre": "Radiohead tribute",
@@ -1334,6 +1570,10 @@
  "Labiahead (night 2 of 2)": {
   "genre": "Radiohead tribute",
   "source": "seed events.json"
+ },
+ "Lady Radiator": {
+  "genre": "Post-hardcore / indie rock",
+  "source": "artist bio on theindependentsf.com event page"
  },
  "Ladysmith Black Mambazo": {
   "genre": "South African a cappella",
@@ -1363,6 +1603,10 @@
   "genre": "Jazz",
   "source": "seed events.json"
  },
+ "Las Cafeteras": {
+  "genre": "Afro-Mexican folk",
+  "source": "https://thefreight.org/shows/ genre label"
+ },
  "Le Disco (Studio 54 disco night)": {
   "genre": "Disco",
   "source": "seed events.json"
@@ -1375,6 +1619,10 @@
   "genre": "Hawaiian",
   "source": "seed events.json"
  },
+ "Lennon Stella": {
+  "genre": "Indie folk",
+  "source": "act bio on thecastro.com event page ('indie folk singer-songwriter')"
+ },
  "Liberace & Liza: A Tribute": {
   "genre": "Liberace / Liza Minnelli tribute",
   "source": "uptowntheatrenapa.com/tm-event/liberace-liza-a-tribute/ (venue description)"
@@ -1382,6 +1630,10 @@
  "Like Roses: Home For the Holidays": {
   "genre": "Pop punk / emo",
   "source": "seed events.json"
+ },
+ "Linda May Han Oh": {
+  "genre": "Jazz",
+  "source": "https://www.kuumbwajazz.org/calendar/linda-may-han-oh/ (bio: jazz bassist)"
  },
  "Little Stranger": {
   "genre": "Hip-hop / reggae / funk",
@@ -1411,6 +1663,18 @@
   "genre": "Electronic jam",
   "source": "theindependentsf.com/tm-event/lotus/ bio (electronic dance music + jamband improvisation)"
  },
+ "Low Cut Connie": {
+  "genre": "Rock",
+  "source": "Guild Theatre show page GENRE label (guildtheatre.com/shows/adam-weiner-of-low-cut-connie-26-feb)"
+ },
+ "Luciano": {
+  "genre": "Reggae",
+  "source": "https://thefreight.org/shows/ genre label"
+ },
+ "Luciano The Messenjah": {
+  "genre": "Reggae",
+  "source": "https://sweetwatermusichall.org/event/luciano-the-messenjah-with-dj-sep-2/ (bio)"
+ },
  "Lucius": {
   "genre": "Indie pop",
   "source": "seed events.json"
@@ -1431,6 +1695,10 @@
   "genre": "Funk / soul",
   "source": "seed events.json"
  },
+ "MC4D": {
+  "genre": "Melodic house / EDM",
+  "source": "artist bio on theindependentsf.com event page"
+ },
  "MPH": {
   "genre": "UK garage",
   "source": "Regency Ballroom event bio (AEG feed)"
@@ -1447,6 +1715,10 @@
   "genre": "Country",
   "source": "venue label (cafedunord.com show page)"
  },
+ "Mads Tolling feat. Kenny Washington & Tony Lindsay": {
+  "genre": "Jazz / soul / R&B",
+  "source": "yoshis.com topline 'Jazz, Soul & R'n'B'"
+ },
  "Makeout Reef": {
   "genre": "Post-punk / shoegaze",
   "source": "seed events.json"
@@ -1462,6 +1734,10 @@
  "Maria Muldaur's Holiday Swing": {
   "genre": "Blues / swing",
   "source": "seed events.json"
+ },
+ "Mariee Siou": {
+  "genre": "Folk",
+  "source": "thecrepeplace.com show listing bio (neo-folk)"
  },
  "Marin Bluegrass Sessions": {
   "genre": "Bluegrass",
@@ -1495,9 +1771,21 @@
   "genre": "Pop / singer-songwriter",
   "source": "seed events.json"
  },
+ "Matthew Whitaker": {
+  "genre": "Soul / jazz",
+  "source": "https://www.sfjazz.org/tickets/productions/26-27/matthew-whitaker/ meta description"
+ },
+ "Matthew Whitaker Quintet": {
+  "genre": "Jazz",
+  "source": "https://www.kuumbwajazz.org/calendar/matthew-whitaker-quintet/ (bio)"
+ },
  "Maurice \"Mobetta\" Brown Holiday Spectacular (Miner Auditorium)": {
   "genre": "Jazz / hip-hop",
   "source": "seed events.json"
+ },
+ "Mavis Staples": {
+  "genre": "Gospel / soul",
+  "source": "https://www.sfjazz.org/tickets/productions/26-27/mavis-staples/ meta description"
  },
  "Maxwell Apra": {
   "genre": "Traditional jazz / Italian mandolin",
@@ -1530,6 +1818,14 @@
  "Mike Dillon and Punkadelick": {
   "genre": "Funk / punk jazz",
   "source": "Ivy Room calendar (VenuePilot) genre label"
+ },
+ "Mike Gordon": {
+  "genre": "Jam / rock",
+  "source": "https://en.wikipedia.org/wiki/Mike_Gordon (Phish bassist)"
+ },
+ "Mike Love": {
+  "genre": "Reggae",
+  "source": "https://en.wikipedia.org/wiki/Mike_Love_(reggae_musician)"
  },
  "Mike Stern Band": {
   "genre": "Jazz fusion",
@@ -1679,6 +1975,10 @@
   "genre": "Americana / folk",
   "source": "Sweetwater Music Hall event page"
  },
+ "Noel Paul Stookey of Peter Paul & Mary": {
+  "genre": "Folk",
+  "source": "https://thefreight.org/shows/ genre label"
+ },
  "Nora Brown with Stephanie Coleman": {
   "genre": "Bluegrass",
   "source": "venue label (thechapelsf.com)"
@@ -1690,6 +1990,10 @@
  "Now That's What I Call Italo Disco Vol. 26": {
   "genre": "Italo disco",
   "source": "style named in the event title on rickshawstop.com (venue label is DJ/Dance)"
+ },
+ "Nu Genea": {
+  "genre": "Disco / jazz-funk",
+  "source": "https://en.wikipedia.org/wiki/Nu_Genea (infobox: electronic, jazz-funk, fusion, disco)"
  },
  "Nzuri Soul: Christmas in Egypt IV, The Gift": {
   "genre": "Soul",
@@ -1730,6 +2034,14 @@
  "Orchestra Gold (Joe Henderson Lab)": {
   "genre": "Malian psych / Afro-rock",
   "source": "seed events.json"
+ },
+ "Ottmar Liebert": {
+  "genre": "Nouveau flamenco",
+  "source": "https://uptowntheatrenapa.com/tm-event/ottmar-liebert-and-luna-negra/"
+ },
+ "Ottmar Liebert & Luna Negra": {
+  "genre": "Flamenco / world guitar",
+  "source": "yoshis.com topline (guitar music with Spanish, Mexican and world elements); en.wikipedia.org/wiki/Ottmar_Liebert lists flamenco"
  },
  "Our House: The Music of CSNY": {
   "genre": "CSNY tribute",
@@ -1779,6 +2091,10 @@
   "genre": "Indie rock",
   "source": "seed events.json"
  },
+ "Petty Theft": {
+  "genre": "Tom Petty tribute",
+  "source": "sweetwatermusichall.org event title"
+ },
  "Philharmonia Baroque Orchestra & Chorale: Vivaldi and the Oud": {
   "genre": "Classical",
   "source": "live.stanford.edu venue tag"
@@ -1810,6 +2126,10 @@
  "Post-Mortem": {
   "genre": "Post-punk / deathrock",
   "source": "Ivy Room calendar (VenuePilot) genre label"
+ },
+ "Powerplant": {
+  "genre": "Synth-punk",
+  "source": "thecrepeplace.com show listing bio"
  },
  "Pratt & Moody": {
   "genre": "Soul",
@@ -1847,6 +2167,18 @@
   "genre": "Funk pop",
   "source": "seed events.json"
  },
+ "Radio Free Alice": {
+  "genre": "Post-punk",
+  "source": "https://en.wikipedia.org/wiki/Radio_Free_Alice"
+ },
+ "Railroad Earth": {
+  "genre": "Americana / bluegrass",
+  "source": "https://goldenstatetheatre.com/shows/railroad-earth/"
+ },
+ "Rain Parade": {
+  "genre": "Psych / indie rock / alternative rock / pop",
+  "source": "ivyroom.com VenuePilot 'genre -' line"
+ },
  "Ramones X ft. Davey Havok, Josh James, Brian McGee, Valeriano Saucedo": {
   "genre": "Punk",
   "source": "venue label (thechapelsf.com)"
@@ -1874,6 +2206,10 @@
  "Richard Thompson": {
   "genre": "Folk rock",
   "source": "https://www.britannica.com/biography/Richard-Thompson"
+ },
+ "Rihab Chaieb": {
+  "genre": "Classical vocal",
+  "source": "Stanford Live API tag 'Vocal' (mezzo-soprano recital, Shenson Recital Series)"
  },
  "Riley!": {
   "genre": "Emo / pop punk",
@@ -1958,6 +2294,10 @@
  "Sanctuary Park Tour: Celebrating 40 Years of The Jayhawks": {
   "genre": "Americana / alt-country",
   "source": "seed events.json"
+ },
+ "Santana": {
+  "genre": "Rock",
+  "source": "https://en.wikipedia.org/wiki/Santana_(band)"
  },
  "Sasha Alex Sloan: And The Crowd Goes Mild Tour": {
   "genre": "Pop",
@@ -2055,9 +2395,17 @@
   "genre": "Jazz",
   "source": "seed events.json"
  },
+ "Slingshot Improv Trio": {
+  "genre": "Improvised jam",
+  "source": "thecrepeplace.com show listing bio"
+ },
  "Slow Coast": {
   "genre": "Ambient / looping guitar",
   "source": "act description on thecrepeplace.com show listing"
+ },
+ "Small Brown Bike": {
+  "genre": "Emo / post-hardcore",
+  "source": "https://en.wikipedia.org/wiki/Small_Brown_Bike"
  },
  "Sol Horizon's Bob Marley Birthday Tribute": {
   "genre": "Reggae",
@@ -2087,6 +2435,14 @@
   "genre": "Salsa / Latin jazz",
   "source": "seed events.json"
  },
+ "Sparklmami": {
+  "genre": "Singer-songwriter",
+  "source": "https://www.sfjazz.org/tickets/productions/26-27/sparklmami/ meta description"
+ },
+ "Spin Doctors": {
+  "genre": "Rock",
+  "source": "theuctheatre.org genre label"
+ },
  "Spinal Tap songs night: Baby Snufkin, Bela Ruino, Lunar Mistake": {
   "genre": "Spinal Tap covers",
   "source": "seed events.json"
@@ -2094,6 +2450,10 @@
  "Starcrawler": {
   "genre": "Rock / glam punk",
   "source": "seed events.json"
+ },
+ "Starman SF": {
+  "genre": "David Bowie tribute",
+  "source": "Rickshaw Stop calendar title 'STARMAN SF - David Bowie Tribute'"
  },
  "Starzdust": {
   "genre": "Indie",
@@ -2155,13 +2515,25 @@
   "genre": "Psychedelic rock",
   "source": "seed events.json"
  },
+ "Sullivan King": {
+  "genre": "Dubstep / rock",
+  "source": "act bio on billgrahamcivic.com event page ('fuses dubstep and rock')"
+ },
  "Sun Kil Moon": {
   "genre": "Folk rock",
   "source": "https://en.wikipedia.org/wiki/Sun_Kil_Moon"
  },
+ "Sun Ra Arkestra": {
+  "genre": "Avant-garde jazz",
+  "source": "https://en.wikipedia.org/wiki/Sun_Ra_Arkestra; thecrepeplace.com listing (swing, bebop, free jazz, Afrofuturist)"
+ },
  "Sunday Cruise": {
   "genre": "Indie / emo",
   "source": "https://www.masqueradeatlanta.com/attraction/sunday-cruise/"
+ },
+ "Sungazer": {
+  "genre": "Electro-acoustic fusion",
+  "source": "https://www.sfjazz.org/tickets/productions/26-27/sungazer/ meta description"
  },
  "Super Diamond (Neil Diamond tribute)": {
   "genre": "Neil Diamond tribute",
@@ -2202,6 +2574,14 @@
  "Syd (Syd Beard tour)": {
   "genre": "R&B",
   "source": "seed events.json"
+ },
+ "Sylvan Esso": {
+  "genre": "Electropop",
+  "source": "https://en.wikipedia.org/wiki/Sylvan_Esso (infobox: electropop, dream pop, indie pop, folktronica)"
+ },
+ "Sylvie": {
+  "genre": "Laurel Canyon soft rock",
+  "source": "thecrepeplace.com show listing bio (1960s-70s sonics, Laurel Canyon)"
  },
  "TRHÄ + Saidan + Barbelith": {
   "genre": "Black metal",
@@ -2263,6 +2643,10 @@
   "genre": "Jazz",
   "source": "seed events.json"
  },
+ "Terry Steele Sings Luther Vandross": {
+  "genre": "R&B",
+  "source": "yoshis.com detail page (Luther Vandross songs; Grammy-nominated R&B songwriter)"
+ },
  "TesseracT": {
   "genre": "Progressive metal",
   "source": "seed events.json"
@@ -2287,6 +2671,10 @@
   "genre": "Folk",
   "source": "venue label (cafedunord.com show page)"
  },
+ "The Ayo Brame Experience": {
+  "genre": "Contemporary jazz",
+  "source": "https://www.sfjazz.org/tickets/productions/26-27/the-ayo-brame-experience/ meta description"
+ },
  "The Back Pages": {
   "genre": "60s garage / pop tribute",
   "source": "Ivy Room calendar (VenuePilot) genre label"
@@ -2298,6 +2686,10 @@
  "The Bobby Lees": {
   "genre": "Garage punk",
   "source": "seed events.json"
+ },
+ "The Bouncing Souls": {
+  "genre": "Rock",
+  "source": "theuctheatre.org genre label"
  },
  "The Briefs": {
   "genre": "Punk",
@@ -2355,9 +2747,17 @@
   "genre": "Emo",
   "source": "seed events.json"
  },
+ "The English Beat": {
+  "genre": "Ska",
+  "source": "https://en.wikipedia.org/wiki/The_Beat_(British_band)"
+ },
  "The Expendables": {
   "genre": "Reggae rock",
   "source": "seed events.json"
+ },
+ "The Fab Four": {
+  "genre": "Beatles tribute",
+  "source": "https://goldenstatetheatre.com/shows/the-fab-four/"
  },
  "The Fabulous Bud E. Luv Christmas Extravaganza": {
   "genre": "Classic Rock",
@@ -2390,6 +2790,10 @@
  "The Headliners": {
   "genre": "Horn rock / funk covers",
   "source": "Band listings (Eventbrite Club Fox page, thebash.com): San Mateo variety band with horn section covering Chicago, Steely Dan, Tower of Power, Earth, Wind & Fire"
+ },
+ "The High Kings": {
+  "genre": "Irish folk",
+  "source": "https://thefreight.org/shows/ genre label"
  },
  "The High Surf": {
   "genre": "Surf rock / rap",
@@ -2455,6 +2859,10 @@
   "genre": "Alternative",
   "source": "venue label (thechapelsf.com)"
  },
+ "The Mavericks": {
+  "genre": "Americana / country / Latin",
+  "source": "https://uptowntheatrenapa.com/tm-event/the-mavericks/"
+ },
  "The Milk Carton Kids": {
   "genre": "Indie folk",
   "source": "https://thefreight.org/shows/ genre label"
@@ -2470,6 +2878,10 @@
  "The Mother Hips Annual Holiday Show: Acoustic Matinee": {
   "genre": "Rock / Americana",
   "source": "seed events.json"
+ },
+ "The Mystery Lights": {
+  "genre": "Garage rock / punk",
+  "source": "https://themysterylights.bandcamp.com/ (bio)"
  },
  "The Ol'Man Brothers Band": {
   "genre": "Allman Brothers tribute",
@@ -2527,6 +2939,10 @@
   "genre": "Frank Zappa tribute",
   "source": "seed events.json"
  },
+ "The Stone Foxes": {
+  "genre": "Rock",
+  "source": "venue label (cafedunord.com show page)"
+ },
  "The Strike": {
   "genre": "Pop rock",
   "source": "seed events.json"
@@ -2562,6 +2978,10 @@
  "The Velvet Teen": {
   "genre": "Indie rock",
   "source": "seed events.json"
+ },
+ "The Wailin' Jennys": {
+  "genre": "Folk",
+  "source": "https://uptowntheatrenapa.com/tm-event/wailin-jennys/"
  },
  "The Westones + Floratura": {
   "genre": "Rock / jam",
@@ -2611,6 +3031,10 @@
   "genre": "Chicano surf goth",
   "source": "seed events.json"
  },
+ "Tophouse": {
+  "genre": "Folk / Americana",
+  "source": "https://tophousetheband.com/press-kit"
+ },
  "Torpedo Wharf": {
   "genre": "Rock",
   "source": "seed events.json"
@@ -2635,6 +3059,10 @@
   "genre": "Rock",
   "source": "seed events.json"
  },
+ "Trampled By Turtles": {
+  "genre": "Bluegrass / folk",
+  "source": "https://en.wikipedia.org/wiki/Trampled_by_Turtles"
+ },
  "Trestles": {
   "genre": "Rock",
   "source": "venue label (cafedunord.com show page)"
@@ -2650,6 +3078,10 @@
  "Trivium: Crown in the Grave World Tour": {
   "genre": "Metal",
   "source": "seed events.json"
+ },
+ "Troy Ramey": {
+  "genre": "Folk / Americana",
+  "source": "https://www.kuumbwajazz.org/calendar/troy-ramey-an-evening-of-songs-stories/ (bio: folk/Americana/heartland)"
  },
  "True Widow": {
   "genre": "Slowcore / stoner rock",
@@ -2675,6 +3107,14 @@
   "genre": "Psych Rock",
   "source": "venue label (thechapelsf.com)"
  },
+ "Tyreek McDole": {
+  "genre": "Jazz vocal",
+  "source": "https://www.sfjazz.org/tickets/productions/26-27/tyreek-mcdole-isaiah-collier/ (jazz vocalist, Sarah Vaughan Jazz Vocal Competition winner)"
+ },
+ "Tyreek McDole / Isaiah Collier": {
+  "genre": "Jazz",
+  "source": "https://www.sfjazz.org/tickets/productions/26-27/tyreek-mcdole-isaiah-collier/"
+ },
  "Ultra Mode": {
   "genre": "Tribute",
   "source": "Ivy Room calendar (VenuePilot) genre label"
@@ -2686,6 +3126,10 @@
  "United We Dance: The Ultimate Rave Experience": {
   "genre": "Rave / EDM",
   "source": "seed events.json"
+ },
+ "Uriah Heep": {
+  "genre": "Hard rock / heavy metal / classic rock",
+  "source": "Guild Theatre show page GENRE label (guildtheatre.com/shows/uriah-heep-22-feb)"
  },
  "Valerie: A Tribute to Amy Winehouse": {
   "genre": "Amy Winehouse tribute",
@@ -2767,6 +3211,10 @@
   "genre": "Funk",
   "source": "seed events.json"
  },
+ "Way Dynamic": {
+  "genre": "Folk-pop / art rock",
+  "source": "artist bio on theindependentsf.com event page"
+ },
  "Western Standard Time Ska Orchestra ft. Karina Deniké": {
   "genre": "Ska",
   "source": "venue label (thechapelsf.com)"
@@ -2774,6 +3222,10 @@
  "Western Wednesday #97: Swell City Opry": {
   "genre": "Country / western",
   "source": "seed events.json"
+ },
+ "Westwood": {
+  "genre": "Hyperpop / R&B / trap",
+  "source": "artist bio on brickandmortarmusic.com event page"
  },
  "Where's West": {
   "genre": "Dance rock",
@@ -2870,6 +3322,18 @@
  "Zach Seabaugh": {
   "genre": "Pop",
   "source": "venue label (cafedunord.com show page)"
+ },
+ "Zepparella": {
+  "genre": "Led Zeppelin tribute",
+  "source": "Guild Theatre show page GENRE label 'Rock, Tribute' and bio (guildtheatre.com/shows/zepparella-27-feb)"
+ },
+ "Zoe FitzGerald Carter & Band": {
+  "genre": "Americana / blues / folk / jazz",
+  "source": "ivyroom.com VenuePilot 'genre -' line"
+ },
+ "Zohar & Adam": {
+  "genre": "Progressive jazz / Latin",
+  "source": "https://www.sfjazz.org/tickets/productions/26-27/zohar-and-adam/ meta description"
  },
  "Zorn / Medeski / Lombardo: \"Awakening Ground\"": {
   "genre": "Avant-garde jazz",

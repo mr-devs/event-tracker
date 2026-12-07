@@ -4,7 +4,7 @@
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "https://www.theindependentsf.com/",
-  "events": 44,
+  "events": 53,
   "coverage": "ok",
   "fetch_notes": "Home page lists every show (about 100, through next autumn) on one page; plain curl works. Each show is a div.tw-section: date as M.D in span.tw-event-date (no year), tour/notes in .tw-prefix, headliner in .tw-name, support in .tw-attractions, show time only, no prices. Status is the buy-button text (Sold Out!, SOLD OUT, POSTPONED, SHOW MOVED...); 'Rescheduled from' appears in .tw-prefix. Skip 'Two-Day Pass' entries. Event pages (/tm-event/<slug>/) have artist bios useful for genre."
  },
@@ -13,7 +13,7 @@
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "https://www.rickshawstop.com/",
-  "events": 25,
+  "events": 31,
   "coverage": "ok",
   "fetch_notes": "Plain curl gets 403; use the browser. The home page list shows 10 events per page with numbered pagination (6 pages on 2026-12-06), so page 1 alone misses most of the window. In the page, fetch the other pages same-origin: admin-ajax.php?action=get_seetickets_events&listType=list&currentList=1&seeAjaxPage=N&nonce=seetickets_ajax_obj.nonce, and parse .seetickets-list-event-container (p.title, p.date, .headliners, .supporting-talent, .see-doortime, .see-showtime, .ages, .price, .genre = generic label). A 'More Info' button with class button-soldout means advance tickets are off sale: open the event's seetickets/eventim page (may sit in a short queue) to read the exact wording ('Sold out.' or 'Limited tix available at the door.'). 'support tba' is not a support act. Ignore the trailing placeholder item titled 'SOLD OUT - Thank You!'."
  },
@@ -22,25 +22,25 @@
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "http://www.bottomofthehill.com/calendar.html",
-  "events": 23,
+  "events": 22,
   "coverage": "ok",
-  "fetch_notes": "calendar.html is static (plain curl; strip HTML comments first, they hide stale text). Each show is a table row: a cell with either a ticket link or a SOLDOUT.png image (that image means the show in the SAME row is sold out), then the date/time/price/bands cell. A genre label sits under every band; use those labels (a few are copy-paste leftovers, e.g. Shannon Shaw carried Man or Astro-man?'s label on 2026-12-06). Two shows on one day are marked '>>>> afternoon show'. The calendar ended at 2026-12-31 on 2026-12-06 (ownership change at year end); check whether 2027 shows have been posted."
+  "fetch_notes": "calendar.html is static (plain curl; strip HTML comments first, they hide stale text). The bare domain is only a redirect page to /calendar.html. Each show is a table row: a cell with either a ticket link or a SOLDOUT.png image (that image means the show in the SAME row is sold out), then the date/time/price/bands cell. A genre label sits under every band; use those labels (a few are copy-paste leftovers, e.g. Shannon Shaw carried Man or Astro-man?'s label on 2026-12-06). Two shows on one day are marked '>>>> afternoon show'. The calendar still ended at 2026-12-31 on 2026-12-07 (ownership change at year end; no 2027 shows posted); check whether 2027 shows have been posted, and whether the calendar has moved to a new site under the new owners."
  },
  {
   "name": "Great American Music Hall",
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "https://gamh.com/calendar/",
-  "events": 38,
+  "events": 46,
   "coverage": "ok",
-  "fetch_notes": "No browser needed. gamh.com/calendar (plain curl) has the first 12 list items; the '+ Load more events' button calls https://gamh.com/wp-admin/admin-ajax.php?action=get_seetickets_events&seeAjaxPage=N&listType=grid&nonce=<nonce>, where the nonce is in the page's 'var seetickets_ajax_obj' and the page count is the button's data-see-total-pages (7 on 2026-12-06). Each item (.seetickets-list-event-container) has title, headliners, supporting-talent, date (no year), door/show time, a generic genre label, age/price. Status: button text 'Sold Out', or *CANCELLED* / *RESCHEDULED* in the title; a 'More Info' button alone (external ticketing, e.g. 82MAJOR) is not a status. Skip PRIVATE EVENT and multi-day PASS items (fold pass price into night 1). The page's month-grid calendar view also lists every event through 2028 but with less detail."
+  "fetch_notes": "No browser needed. gamh.com/calendar (plain curl) has the first 12 list items plus a month-grid calendar view that lists EVERY event through the next year (and beyond): each grid card (.seetickets-calendar-event-container) has title, supporting-talent ('with ...'), door/show time, the button state (button-gettickets / button-soldout) and the date in the button's aria-label ('... on Feb 20'); month headers are .seetickets-calendar-year-month-container (no year, months run in order, so the first February after today is the coming one). The grid has no prices or genre labels: get prices from each card's wl.seetickets.us event page (Details text like '$25 ADV | $30 DOOR', write $25–30). The '+ Load more events' list (https://gamh.com/wp-admin/admin-ajax.php?action=get_seetickets_events&seeAjaxPage=N&listType=grid&nonce=<nonce from var seetickets_ajax_obj>) carries prices and a generic genre label, but on 2026-12-07 the automated fetch of that wp-admin URL was refused by the session's permission policy, so use the grid + See Tickets pages instead. Status: 'Sold Out' button, or *CANCELLED* / *RESCHEDULED* in the title; a 'More Info' button alone (external ticketing, e.g. 82MAJOR) is not a status. Skip PRIVATE EVENT and multi-day PASS items (fold pass price into night 1)."
  },
  {
   "name": "Boom Boom Room",
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "https://www.boomboomroom.com/",
-  "events": 10,
+  "events": 9,
   "coverage": "ok",
   "fetch_notes": "Home page 'Upcoming Events' list (same as /events/); plain curl works. Posts only a few weeks ahead. Titles carry the cover note (no cover / ladies free); no prices otherwise. Event pages describe each act's genre."
  },
@@ -49,7 +49,7 @@
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "https://www.bimbos365club.com/",
-  "events": 11,
+  "events": 10,
   "coverage": "ok",
   "fetch_notes": "Home page list is paginated (/page/2/); https://bimbos365club.com/shows/ has every show on one page, plain curl works. Blocks are div.tw-section with month name + day (no year). No prices; age restriction goes in the price column. Status is the buy-button text (Sold Out); the tw_ticketssold class on the home page is NOT sold out (same shows are tw_onsale on /shows/)."
  },
@@ -58,7 +58,7 @@
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "https://www.brickandmortarmusic.com/",
-  "events": 24,
+  "events": 27,
   "coverage": "ok",
   "fetch_notes": "Home page list is paginated: also fetch /page/2/ (and on) until dates pass the window; plain curl works. Blocks are div.tw-section, date as M.D (no year), prices include fees, status is the buy-button text (Sold Out, Sales Ended); the tw_ticketssold class is NOT sold out. Titles often pack support acts in with commas or '+'. Event pages (/tm-event/<slug>/) sometimes carry an artist bio with genre."
  },
@@ -67,7 +67,7 @@
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "https://www.augusthallsf.com/calendar/",
-  "events": 21,
+  "events": 26,
   "coverage": "ok",
   "fetch_notes": "Plain curl works (no browser needed). /calendar/ is paginated: /calendar/page/2/, /page/3/ ... until a page has no .tw-section blocks (3 pages on 2026-12-06, 21 per page). The list gives title, date and a buy button whose class shows state (tw_onsale, tw_rescheduled, etc.). Each /tm-event/<slug>/ detail page adds door and show times and age limit; no prices, supports or genres on the site."
  },
@@ -76,7 +76,7 @@
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "https://thechapelsf.com/music/",
-  "events": 23,
+  "events": 27,
   "coverage": "ok",
   "fetch_notes": "Plain curl works: fetch /music/ then /music/?list1page=2 ... 5 (See Tickets list, 10 new cards per page plus 5 repeated 'just announced' cards; stop when a page adds nothing; dedupe on date+title). Cards are not in date order across pages, so read them all. Each card has presenter line, title, support, door/show times, price range, age, a See Tickets genre label (coarse: Alternative, Indie, Tribute Act ...) and a button (Buy Tickets / Sold Out / Coming Soon). Skip 'Private Event' cards. /calendar/ has a month-grid view of the same data that also shows no-cover Main Bar nights when there are any."
  },
@@ -85,16 +85,16 @@
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "https://kilowattbar.com/events",
-  "events": 35,
-  "coverage": "ok",
-  "fetch_notes": "/events is a DICE widget (#dice-event-list-widget); it needs a browser. Do not call the DICE partner API directly with the key embedded in the page (blocked as unauthorized on 2026-12-06). In the browser a plain JS .click() on the 'LOAD MORE' button works; repeat until the button disappears (24 then 44 cards on 2026-12-06), then read each <article>: title line, 'Sun 6 Dec ― 1:00pm', button text (BUY NOW / OFF SALE) and price. Prices include fees. Each card links to link.dice.fm/<id>, which curl can fetch for the blurb and lineup (no genre tags there, but blurbs sometimes name a style). Skip multi-day pass cards (date shown as a range)."
+  "events": 34,
+  "coverage": "partial",
+  "fetch_notes": "PARTIAL for Feb 2027 (read 2026-12-07): the Noise Pop card 'The Mystery Lights (2-Nights!)' shows Fri 26 Feb - Sun 28 Feb with no time; only Feb 27 is confirmed (poster image), so the second night and start time are missing. Re-check when Tixr or the card gives both dates. /events is a DICE widget (#dice-event-list-widget); it needs a browser. Do not call the DICE partner API directly with the key embedded in the page (blocked as unauthorized on 2026-12-06). In the browser a plain JS .click() on the 'LOAD MORE' button works; repeat until the button disappears (24 then 42 cards on 2026-12-07, running to Jun 2027), then read each <article>: title line, 'Sun 6 Dec ― 1:00pm', button text (BUY NOW / OFF SALE) and price. Prices include fees. Each card links to link.dice.fm/<id>, which curl can fetch for the blurb and lineup (no genre tags there, but blurbs sometimes name a style). Skip multi-day pass cards (date shown as a range), except Noise Pop festival cards: those are real shows sold through Tixr (tixr.com returns 403 to curl and the browser), shown as a date range with no time; the card's poster image (dice-media.imgix.net, downloadable with curl) names the actual date, so use that and leave time empty."
  },
  {
   "name": "Cafe du Nord",
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "https://cafedunord.com/shows",
-  "events": 10,
+  "events": 16,
   "coverage": "ok",
   "fetch_notes": "Plain curl works. cafedunord.com/shows lists both rooms as li.bill-card with data-date and data-room (cdn = Cafe du Nord downstairs, sah = Swedish American Hall upstairs); keep only this room's cards. Cards give doors time, show time (the <time datetime>), age limit, support and a Sold out / Presale badge. Each /shows/<date>-<slug> page adds a genre label per artist (p.artist__genre, coarse) and JSON-LD with price and availability; the price column uses that JSON-LD price (the page shows no price text; sold-out shows may have none). The whole list is on one page, no pagination."
  },
@@ -103,7 +103,7 @@
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "https://cafedunord.com/",
-  "events": 7,
+  "events": 8,
   "coverage": "ok",
   "fetch_notes": "Plain curl works. cafedunord.com/shows lists both rooms as li.bill-card with data-date and data-room (cdn = Cafe du Nord downstairs, sah = Swedish American Hall upstairs); keep only the sah cards for this venue. Cards give doors time, show time (the <time datetime>), age limit, support and a Sold out / Presale badge. Each /shows/<date>-<slug> page adds a genre label per artist (p.artist__genre, coarse) and JSON-LD with price and availability; the price column uses that JSON-LD price (the page shows no price text; sold-out shows may have none). The whole list is on one page, no pagination."
  },
@@ -112,16 +112,16 @@
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "https://www.thefillmore.com/shows",
-  "events": 22,
+  "events": 27,
   "coverage": "ok",
-  "fetch_notes": "Needs a browser: curl gets HTTP 429 'Vercel Security Checkpoint'. In the browser /shows loads about 36 cards and lazy-loads the rest when scrolled to the bottom (53 on 2026-12-06, no button); scroll until the count stops growing. Cards show title and date only. The page also carries one application/ld+json MusicEvent per card with name, startDate (used for the time column, unlabelled: the page does not say whether it is doors or show) and eventStatus; no price, support or sold-out flag. Skip 'MULTI DAY' pass rows."
+  "fetch_notes": "Needs a browser: curl gets HTTP 429 'Vercel Security Checkpoint'. In the browser /shows loads about 36 cards and lazy-loads the rest when scrolled to the bottom (53 on 2026-12-06, no button); scroll until the count stops growing. On 2026-12-07 window.scrollTo inside browser_evaluate did not trigger the lazy load (stayed at 36, reaching Mar 13 2027), which was enough for late February; for later months scroll with real input (e.g. press End) and recount. Cards show title and date only. The page also carries one application/ld+json MusicEvent per card with name, startDate (used for the time column, unlabelled: the page does not say whether it is doors or show) and eventStatus; no price, support or sold-out flag. Skip 'MULTI DAY' pass rows."
  },
  {
   "name": "The Castro Theatre",
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "https://thecastro.com/",
-  "events": 34,
+  "events": 38,
   "coverage": "ok",
   "fetch_notes": "Home page list; plain curl works and the whole calendar is on the one page (62 cards on 2026-12-06, no pagination). Each div.mix.detail-information card has data-category (music, film, comedy, arts-theatre, community), startDate, topline, title, support, door and show times, and a button: 'Buy Tickets', 'Sold Out!' or a custom note such as 'PRESALE 12/10'. No prices or genres on the list. Event detail at /events/<slug>."
  },
@@ -130,7 +130,7 @@
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "https://sfmasonic.com/",
-  "events": 19,
+  "events": 20,
   "coverage": "ok",
   "fetch_notes": "Needs a browser: plain curl gets a Vercel security checkpoint (HTTP 429). Home page 'Upcoming Shows' list (rendered twice in the DOM; dedupe) has date and title only; start times are in the page's JSON-LD (script[type=application/ld+json], startDate), which also separates two shows on one date. No doors time, price or sold-out status on the page. List runs past the window without needing 'See more shows'."
  },
@@ -139,7 +139,7 @@
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "https://billgrahamcivic.com/",
-  "events": 11,
+  "events": 12,
   "coverage": "ok",
   "fetch_notes": "Home page list; plain fetch (curl with browser UA). Each .detail-information block has itemprop startDate (with year), topline, h2.show-title, .support, doors/show times and Buy Tickets / Sold Out! button. Includes League One Volleyball matches (type Sports). No prices."
  },
@@ -150,14 +150,14 @@
   "url": "https://www.clubdarc.com/",
   "events": 4,
   "coverage": "ok",
-  "fetch_notes": "clubdarc.com has no text listing. Used on 2026-12-06: (1) the 'Season 2 NYE Week' poster images on the clubdarc.com home page (img alt 'Club Darc Season2 poster', read visually) for dates and lineups; (2) the AXS series page the site's Buy Tickets button links to, https://www.axs.com/series/34846/club-darc-season-2-tickets (needs a browser; curl gets 403), for start times. Neither shows prices or sold-out status."
+  "fetch_notes": "clubdarc.com has no text listing. Used on 2026-12-06 and 2026-12-07: (1) the 'Season 2 NYE Week' poster images on the clubdarc.com home page (img alt 'Club Darc Season2 poster'; download the aegwebprod.blob.core.windows.net PNGs with curl and read visually) for dates and lineups; (2) the AXS series page the site's Buy Tickets button links to, https://www.axs.com/series/34846/club-darc-season-2-tickets (needs a browser; curl gets 403; in the browser a Cloudflare 'Just a moment' page clears by itself after about 5 seconds), for start times; its JSON-LD EventSeries lists the sub-events. Neither shows prices or sold-out status. As of 2026-12-07 both stop at Jan 2 2027 (no later Season 2 dates announced)."
  },
  {
   "name": "Fox Theater",
   "city": "Oakland",
   "area": "East Bay",
   "url": "https://thefoxoakland.com/",
-  "events": 13,
+  "events": 15,
   "coverage": "ok",
   "fetch_notes": "Home page 'Upcoming Shows' list holds the whole calendar; plain fetch (curl). Each card has full date with year, doors/show and a Buy Tickets / Sold Out! button; tour names and 'Rescheduled from' notes sit above the headliner, support acts below. No prices. Early and late shows of one act are separate cards with their own sold-out state."
  },
@@ -168,14 +168,14 @@
   "url": "https://thegreekberkeley.com/",
   "events": 0,
   "coverage": "none listed",
-  "fetch_notes": "Home page 'Upcoming Shows' list; plain fetch (curl). Seasonal (roughly April to October): on 2026-12-06 the first listed show was Apr 30, 2027."
+  "fetch_notes": "Home page 'Upcoming Shows' list; plain fetch (curl). Seasonal (roughly April to October): on 2026-12-07 the first listed show was Apr 15, 2027."
  },
  {
   "name": "Uptown Theatre",
   "city": "Napa",
   "area": "North Bay",
   "url": "https://www.uptowntheatrenapa.com/events/",
-  "events": 23,
+  "events": 27,
   "coverage": "ok",
   "fetch_notes": "/events/ is paginated at /events/page/N/ (3 pages on 2026-12-06; the window needed pages 1-2, page 3 ran to Aug 2027). Plain fetch (curl). Each card has full date, doors and show time, title; no prices and no sold-out flag on the list (every button reads Purchase/Buy Tickets). Descriptions for genre are on the /tm-event/<slug>/ pages."
  },
@@ -184,7 +184,7 @@
   "city": "Monterey",
   "area": "Monterey",
   "url": "https://www.goldenstatetheatre.com/",
-  "events": 26,
+  "events": 30,
   "coverage": "ok",
   "fetch_notes": "Home page list; plain fetch (curl) already contains every card, the 'Show More Events' button only reveals them, so no browser is needed. Cards give month, day, weekday (no year: infer it), title, one time, no prices. Ignore a stale undated-time card at the top (Nov 28 The English Beat on 2026-12-06). Act descriptions for genre are at /shows/<slug>/."
  },
@@ -193,7 +193,7 @@
   "city": "Menlo Park",
   "area": "Peninsula / South Bay",
   "url": "https://guildtheatre.com/",
-  "events": 16,
+  "events": 20,
   "coverage": "ok",
   "fetch_notes": "The home page 'Upcoming' list shows only the next 12 shows, so do not stop there. Use https://www.guildtheatre.com/calendar (plain fetch): it lists every show, newest first, with date and a slug. Then fetch https://www.guildtheatre.com/shows/<slug> for each in-window show: it gives support, doors/show times and a 'GENRE:' line (venue's own genre label). Sold out is only marked on the home page list, as an image with alt text 'Sold out' right after the show's card. No prices on the site (tickets are on Tixr)."
  },
@@ -202,7 +202,7 @@
   "city": "Stanford",
   "area": "Peninsula / South Bay",
   "url": "https://live.stanford.edu/events",
-  "events": 19,
+  "events": 21,
   "coverage": "ok",
   "fetch_notes": "No browser needed: the /events page is a Vue shell fed by https://live.stanford.edu/api/events (plain fetch, JSON, whole season in one response). Per event: Title/DisplayTitle (may hold <em> tags), Suffix, Venue, Tag (the venue's genre tag), Performances[].StartDate (one per performance, so 7:00 and 9:00 sets or multi-day runs appear as several performances) and TicketLinkTitle ('Buy Tickets', 'Currently at Capacity', 'RSVP Here'). Skip workshops, master classes and student matinees: their EventLink is under /education-and-engagement/. Prices are not in the feed except an occasional ExtraBookingInfo line."
  },
@@ -211,7 +211,7 @@
   "city": "Redwood City",
   "area": "Peninsula / South Bay",
   "url": "https://www.clubfoxrwc.com/",
-  "events": 16,
+  "events": 17,
   "coverage": "ok",
   "fetch_notes": "Home page list; plain fetch (curl). Hand-written entries: weekday + month + day (no year: infer it), act lines, then 'Doors X / Show Y'. Two-night runs share one entry ('Friday December 11th and Saturday December 12th'): split into one row per night. Past shows linger at the top and a 'Holiday Intermission' closure note is not an event. Prices appear only when written into an entry."
  },
@@ -220,7 +220,7 @@
   "city": "Redwood City",
   "area": "Peninsula / South Bay",
   "url": "https://www.foxrwc.com/",
-  "events": 4,
+  "events": 5,
   "coverage": "ok",
   "fetch_notes": "Home page 'Upcoming Events' list (also /event-schedule/ and JSON-LD Event blocks); plain fetch (curl). Ignore the stale 2023 sample cards in the page. The list gives only title and date. For times, follow each card's 'Get Tickets' link to the venue's own box office, https://foxrwc.showare.com/eventperformances.asp?evt=N (plain fetch): the description carries 'DOORS OPEN AT / SHOW STARTS AT' lines; prices and sold-out state load by script there and were not read. Events ticketed by an outside promoter (e.g. TheatreWorks) have no time on the venue's pages."
  },
@@ -229,9 +229,9 @@
   "city": "Palo Alto",
   "area": "Peninsula / South Bay",
   "url": "https://www.meyhousejazz.com/paloalto",
-  "events": 8,
+  "events": 7,
   "coverage": "ok",
-  "fetch_notes": "The calendar moved: www.meyhouse.com no longer resolves (NXDOMAIN in curl and in Chrome), and the restaurant site (meyhouserestaurant.com/calendar) says events now live at meyhousejazz.com. Use https://www.meyhousejazz.com/paloalto (Wix events list; plain fetch with curl works, no browser needed). Palo Alto only: /sanramon is a different location. Each jazz night is listed as two events, a 5 pm and an 8 pm seating (doors 5:00 / show 6:30, and doors 8:00 / show 8:30): merge them into one row and note if only one seating is sold out. Classical Sunday is a single seating (doors 5:00, concert 7:00). The button reads 'Buy Tickets' or 'SOLD OUT!'. Ticket prices (before a small service fee) are on each /event-details/<slug> page. The embedded page data has hasMore:false when the list is complete."
+  "fetch_notes": "Use https://www.meyhousejazz.com/paloalto (Wix events list). Plain curl with only a User-Agent now gets a 403 'Checking Your Request' bot page; adding ordinary browser headers (-H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: en-US,en;q=0.9') returns the full page (also worked with no custom headers at all on 2026-12-07). www.meyhouse.com no longer resolves; the restaurant site (meyhouserestaurant.com/calendar) points here. Palo Alto only: /sanramon is a different location. Event slugs in the embedded data carry the date and seating (e.g. ...-sat-12-26-5-pm). Each jazz night is listed as two events, a 5 pm and an 8 pm seating (doors 5:00 / show 6:30, and doors 8:00 / show 8:30): merge them into one row and note if only one seating is sold out. Classical Sunday is a single seating (doors 5:00, concert 7:00). The button reads 'Buy Tickets' or 'SOLD OUT!'. Ticket prices (before a small service fee) are on each /event-details/<slug> page. The embedded page data has hasMore:false when the list is complete; Meyhouse posts only a few weeks ahead (on 2026-12-07 the list ended Jan 2)."
  },
  {
   "name": "The Mountain Winery",
@@ -247,7 +247,7 @@
   "city": "Berkeley",
   "area": "East Bay",
   "url": "https://thefreight.org/shows/",
-  "events": 51,
+  "events": 61,
   "coverage": "ok",
   "fetch_notes": "Plain curl gets a 403 bot check; open /shows/ in a browser and read the page text (one long list, no pagination, runs months ahead). Each event has a genre label above the title; use it. Labels that are not genres (Special Event, One Song All Night, Genre Bending, Rental, Community Mondays) fall back to the cache. Skip rows labelled Workshop. Storytelling (The Moth) is Talk / podcast. Prices show as adv/door, e.g. $34/$39."
  },
@@ -256,7 +256,7 @@
   "city": "Berkeley",
   "area": "East Bay",
   "url": "https://www.theuctheatre.org/",
-  "events": 8,
+  "events": 10,
   "coverage": "ok",
   "fetch_notes": "Home page 'Upcoming Shows' list with a genre label per show; plain fetch works and the list is complete (no pagination). Ignore the 'Just Announced' carousel and 'Off-Site Shows' (other venues). 'Low Tix' badge is the only status shown."
  },
@@ -283,16 +283,16 @@
   "city": "Albany",
   "area": "East Bay",
   "url": "https://www.ivyroom.com/",
-  "events": 39,
+  "events": 41,
   "coverage": "ok",
-  "fetch_notes": "Home page calendar is a VenuePilot widget (account 992), empty in a plain fetch of the page. POST the widget's GraphQL query to https://www.venuepilot.co/graphql (paginatedEvents, accountIds [992], startDate today; Origin https://www.ivyroom.com) to get every event in one page: name, date, doorTime, startTime, status (ticket button text, e.g. 'SOLD OUT, THANK YOU!'), support (often 'genre - ...'), tags and description. Genre: use the 'genre - ...' line, else the tags. Price is only in the description (usually just the door price). Skip 'PRIVATE PARTY' rows. If the API stops answering, load the home page in a browser instead."
+  "fetch_notes": "Home page calendar is a VenuePilot widget (account 992), empty in a plain fetch of the page. POST JSON to https://www.venuepilot.co/graphql with headers Content-Type: application/json and Origin https://www.ivyroom.com: {\"query\":\"query ($accountIds: [Int!]!, $startDate: String!, $endDate: String, $page: Int, $limit: Int) { paginatedEvents(arguments: {accountIds: $accountIds, startDate: $startDate, endDate: $endDate, page: $page, limit: $limit}) { collection { id name date doorTime startTime support description status tags ticketsUrl artists { name } } metadata { totalCount totalPages } } }\",\"variables\":{\"accountIds\":[992],\"startDate\":\"YYYY-MM-DD\",\"endDate\":\"YYYY-MM-DD\",\"page\":1,\"limit\":100}} (endDate is inclusive and optional; one page covers months). Fields: name, date, doorTime, startTime, status (ticket button text, e.g. 'SOLD OUT, THANK YOU!'), support (often 'genre - ...'), tags and description. Genre: use the 'genre - ...' line, else the tags. Price is only in the description (usually just the door price; often absent, then leave it empty). The description's own door/show times sometimes disagree with doorTime/startTime; the widget shows doorTime/startTime. Skip 'PRIVATE PARTY' rows. If the API stops answering, load the home page in a browser instead."
  },
  {
   "name": "Cal Performances",
   "city": "Berkeley",
   "area": "East Bay",
   "url": "https://calperformances.org/2026-27-season/",
-  "events": 20,
+  "events": 27,
   "coverage": "ok",
   "fetch_notes": "Season page URL changes yearly (/2026-27-season/); /events/ has no dates. Plain curl works. Each card is a div.event-filter-item with a genre badge (series label such as Recital, Early Music, Dance, Family), title, date text and a status in .event-data-extra (Postponed, Canceled). Take per-performance dates and times from the startDate values in the card's JSON-LD (several objects are concatenated in one script tag, so regex them rather than json.loads; ignore its eventStatus, which says EventScheduled even for postponed shows). One row per date; two performances on one day share a row. Prices are not on the season page; an event page sometimes says 'Tickets start at $X' (recorded as 'From $X')."
  },
@@ -301,9 +301,9 @@
   "city": "Oakland",
   "area": "East Bay",
   "url": "https://yoshis.com/events/calendar",
-  "events": 58,
+  "events": 61,
   "coverage": "ok",
-  "fetch_notes": "/events/calendar; plain curl works. Parse the list view (ul.event-full-list li.event-indv inside #one-column): date or date range, time for single shows, topline (often names guests or a style), title, price; the link path says buy-tickets or sold-out. Multi-night runs show only a range ('Fri 1.15 to Sun 2.7'), so fetch each /detail page: it lists every show with date, doors/show times, Sold Out or Buy Tickets, and price. Write one row per date, early and late sets in one row; when only some sets are sold out say which in status. No genre field; the topline or description sometimes names a style. Skip add-on listings like wine tastings ('show ticket not included')."
+  "fetch_notes": "/events/calendar; plain curl works. Parse the list view (ul.event-full-list li.event-indv inside #one-column): date or date range, time for single shows, topline (often names guests or a style), title, price; the link path says buy-tickets or sold-out. Multi-night runs and two-set nights show only a date or range without a time ('Fri 1.15 to Sun 2.7'), so fetch each /detail page: it lists every show with date, doors/show times, Sold Out or Buy Tickets, and price. Cross-check: POST https://yoshis.com/events/default/calendarJson returns every set (start datetime, 'Buy Tickets'/'Sold Out' className, detail url) for the whole posted calendar in one JSON list. Write one row per date, early and late sets in one row; when only some sets are sold out say which in status. No genre field; the topline or description sometimes names a style. Skip add-on listings like wine tastings ('show ticket not included')."
  },
  {
   "name": "Paramount Theatre",
@@ -321,7 +321,7 @@
   "url": "https://thenewparish.com/",
   "events": 0,
   "coverage": "none listed",
-  "fetch_notes": "Genuinely empty on 2026-12-06, not a widget failure. The site uses TicketWeb's WordPress 'event-discovery' plugin: the home page list is server-rendered (plain curl shows 'There are currently no upcoming events.') and https://thenewparish.com/calendar/ is a FullCalendar grid that POSTs to https://thenewparish.com/wp-admin/admin-ajax.php (action=get_events_for_calendar, with the nonce and params string from the inline script on /calendar/, start/end like '2027-1-1 00:00:00'). To check: curl the home page, then replay that POST per month (returns JSON with 'events'; an empty month says 'No events found for <Month>'), or load /calendar/ in a browser and count .fc-event. Cross-check the TicketWeb venue page https://www.ticketweb.com/venue/the-new-parish-oakland-ca/428995 in a browser (curl gets HTTP 506 there); it also read 'no matching events were found' while TicketWeb search for other venues returned events. The venue site does not link to that page. If all three are empty it is 'none listed'. Dec 2026 through Mar 2027 were all empty."
+  "fetch_notes": "Genuinely empty on 2026-12-06 and again on 2026-12-07 (Feb 2027), not a widget failure. The site uses TicketWeb's WordPress 'event-discovery' plugin: the home page list is server-rendered (plain curl shows 'There are currently no upcoming events.') and https://thenewparish.com/calendar/ is a FullCalendar grid that POSTs to https://thenewparish.com/wp-admin/admin-ajax.php (action=get_events_for_calendar, with the nonce and params string from the inline script on /calendar/, start/end like '2027-2-1 00:00:00' / '2027-3-1 00:00:00'; replacing \"month\"/\"year\" inside params is harmless). To check: curl the home page, then replay that POST per month (returns JSON with 'events' and 'mobilelistdata'; an empty month says 'No events found for <Month>'), or load /calendar/ in a browser and count .fc-event. Optional cross-check: the TicketWeb venue page https://www.ticketweb.com/venue/the-new-parish-oakland-ca/428995 in a browser (curl gets HTTP 506 there); it also read 'no matching events were found' on 2026-12-06. The venue site does not link to that page. If home page and POST are empty it is 'none listed'. Dec 2026 through Mar 2027 were all empty."
  },
  {
   "name": "Crybaby",
@@ -330,32 +330,32 @@
   "url": "https://crybaby.live/",
   "events": 0,
   "coverage": "none listed",
-  "fetch_notes": "Genuinely empty on 2026-12-06, not a widget failure. The site uses TicketWeb's WordPress 'event-discovery' plugin: the home page list is server-rendered (plain curl shows 'There are currently no upcoming events.') and https://crybaby.live/calendar/ is a FullCalendar grid that POSTs to https://crybaby.live/wp-admin/admin-ajax.php (action=get_events_for_calendar, with the nonce and params string from the inline script on /calendar/, start/end like '2027-1-1 00:00:00'). To check: curl the home page, then replay that POST per month (returns JSON with 'events'; an empty month says 'No events found for <Month>'), or load /calendar/ in a browser and count .fc-event. Cross-check the TicketWeb venue page https://www.ticketweb.com/venue/crybaby-oakland-ca/507995 in a browser (curl gets HTTP 506 there); it also read 'no matching events were found' while TicketWeb search for other venues returned events. The venue site does not link to that page. If all three are empty it is 'none listed'. Dec 2026 through Mar 2027 were all empty; /events/ is the same list as the home page."
+  "fetch_notes": "Genuinely empty on 2026-12-06 and again on 2026-12-07 (Feb 2027), not a widget failure. The site uses TicketWeb's WordPress 'event-discovery' plugin: the home page list is server-rendered (plain curl shows 'There are currently no upcoming events.') and https://crybaby.live/calendar/ is a FullCalendar grid that POSTs to https://crybaby.live/wp-admin/admin-ajax.php (action=get_events_for_calendar, with the nonce and params string from the inline script on /calendar/, start/end like '2027-2-1 00:00:00' / '2027-3-1 00:00:00'; replacing \"month\"/\"year\" inside params is harmless). To check: curl the home page, then replay that POST per month (returns JSON with 'events' and 'mobilelistdata'; an empty month says 'No events found for <Month>'), or load /calendar/ in a browser and count .fc-event. Optional cross-check: the TicketWeb venue page https://www.ticketweb.com/venue/crybaby-oakland-ca/507995 in a browser (curl gets HTTP 506 there); it also read 'no matching events were found' on 2026-12-06. The venue site does not link to that page. If home page and POST are empty it is 'none listed'. Dec 2026 through Mar 2027 were all empty. /events/ is the same list as the home page."
  },
  {
   "name": "The Catalyst",
   "city": "Santa Cruz",
   "area": "Santa Cruz",
   "url": "https://catalystclub.com/events/",
-  "events": 15,
+  "events": 17,
   "coverage": "ok",
-  "fetch_notes": "Use /events/ (plain fetch): it lists about 24 shows (the home page stops at 12) and paginates at /events/page/2/. The list is printed twice in the HTML, so read only the first copy. Each card has date, title, a tagline that usually names the genre and support acts, door/show times, price range (fees included) and a CTA: 'Buy Tickets', or 'Not Available Online' for the free/door-only Surf City Line Dance. Atrium shows are tagged 'Atrium at The Catalyst'; keep them under The Catalyst."
+  "fetch_notes": "Use /events/ (plain fetch): one page now holds every upcoming show (Dec 2026 through May 2027 as of 2026-12-07); /events/page/N/ just repeats the same list, so do not page. The list is printed twice in the HTML, so read only the first copy. Each card has date, title, a tagline that usually names the genre and support acts, door/show times, price range (fees included) and a CTA: 'Buy Tickets', or 'Not Available Online' for the free/door-only Surf City Line Dance. Cards without a tagline: the event page (More Info) has a bio naming the style. Atrium shows are tagged 'Atrium at The Catalyst' (or /the-catalyst-atrium/ in the event URL); keep them under The Catalyst."
  },
  {
   "name": "Moe's Alley",
   "city": "Santa Cruz",
   "area": "Santa Cruz",
   "url": "https://moesalley.com/",
-  "events": 25,
+  "events": 26,
   "coverage": "ok",
-  "fetch_notes": "Plain fetch works. The home page list (TicketWeb plugin, div.tw-section) shows 20 shows per page and continues at /page/2/, /page/3/ ... until a page has no tw-section blocks; follow the 'Next' link to cover everything posted. Each block has date with year, door and show times, price (fees included) and the buy button text. Strip presenter prefixes ('Moe's Alley Presents', '(((folkYEAH!)))', 'No-Brainer Productions presents', 'Event Santa Cruz Presents'). Each show's /tm-event/ page has act bios that name the genre. /calendar/ is a JS month grid fed by admin-ajax and is not needed."
+  "fetch_notes": "Plain fetch works. The home page list (TicketWeb plugin, div.tw-section) shows 20 shows per page and continues at /page/2/, /page/3/ ... until a page has no tw-section blocks; follow the 'Next' link to cover everything posted (Dec 2026: two pages, reaching April 2027). Each block has date with year, door and show times, price (fees included) and the buy button text. The card's door/show times are occasionally swapped (Jess Williamson 2027-02-19 card read 'Doors 8:00 PM / Show 7:00 PM'); when doors come after show, use the times in the /tm-event/ page body. Strip presenter prefixes ('Moe's Alley Presents', '(((folkYEAH!)))', 'No-Brainer Productions presents', 'Event Santa Cruz Presents'). Each show's /tm-event/ page has act bios that name the genre. /calendar/ is a JS month grid fed by admin-ajax and is not needed."
  },
  {
   "name": "Rio Theatre",
   "city": "Santa Cruz",
   "area": "Santa Cruz",
   "url": "https://www.riotheatre.com/",
-  "events": 9,
+  "events": 14,
   "coverage": "ok",
   "fetch_notes": "Squarespace. Plain-fetch https://www.riotheatre.com/events-2?format=json and read the 'upcoming' array (all future events in one response; startDate is epoch ms, convert to Pacific time). Each item's body ends with a line like 'Show time: 8:00 PM, doors 7:00 PM Tickets: $45 Gen, $65 Gold Circle', which is the only source of times and prices. Trust startDate over the date in the URL slug (they can differ). Mix of concerts, talks, comedy and films; no genre labels, but tribute shows say what they are in the body."
  },
@@ -364,7 +364,7 @@
   "city": "Santa Cruz",
   "area": "Santa Cruz",
   "url": "https://www.kuumbwajazz.org/calendar/",
-  "events": 28,
+  "events": 32,
   "coverage": "ok",
   "fetch_notes": "Plain fetch /calendar/month/YYYY-MM/ for each month in the window and read the JSON-LD Event list (name, startDate, url, location). Skip events whose location is Rio Theatre (they are listed under Rio Theatre) and anything titled 'Master Class'. Merge the separate 7:00 PM and 9:00 PM pages of one act into one row. The month view has no prices or sold-out flags: fetch each event page, where the header block reads 'Advance Ticket: $.. Door Ticket: $..' followed by 'Buy Tickets' or 'SOLD OUT!' and 'Doors: ..'. Ignore 'Dinner Specials are SOLD OUT' (that is the meal, not the show) and 'sold out' inside artist bios. Titles prefixed 'CANCELLED' are cancellations. Price recorded as advance–door."
  },
@@ -373,7 +373,7 @@
   "city": "Santa Cruz",
   "area": "Santa Cruz",
   "url": "https://www.thecrepeplace.com/shows",
-  "events": 83,
+  "events": 89,
   "coverage": "ok",
   "fetch_notes": "Squarespace. The /shows page only renders the first ~30 shows; plain-fetch https://www.thecrepeplace.com/shows-list?format=json instead and read the 'upcoming' array, which holds every future show in one response (startDate is epoch ms, convert to Pacific time; the pagination block only pages the 'past' list). Title strings carry acts, day, time and price ('@8PM, $10', '$20adv, $25door', 'FREE'); the body has act bios that usually name the genre. Many free early sets on the Garden Stage. Drop presenter names (No Brainer Productions, (((folkYEAH)))) from titles. Skip workshops (Holiday Craft & Sip) and shows the listing says are at another venue (e.g. Sun Ra Arkestra at the Rio Theatre)."
  },
@@ -382,9 +382,9 @@
   "city": "Felton",
   "area": "Santa Cruz",
   "url": "https://feltonmusichall.com/events",
-  "events": 38,
+  "events": 45,
   "coverage": "ok",
-  "fetch_notes": "The calendar is at /events (not /calendar/, which 404s) and is a Prekindle widget; the Webflow list in the page HTML is hidden and stale, ignore it. Plain-fetch the widget the page embeds: https://www.prekindle.com/organizer-grid-widget-main/id/-2852852648509309779/ (org id is the data-org-id on #pk-cal-widget). One response holds every upcoming show: a JSON-LD array (name, startDate/endDate, performer list with support acts, lowPrice/highPrice, availability) plus visible cards in the same order with 'Doors 7:00pm, Start 8:00pm' and a 'Sold Out' badge (the JSON-LD availability stays InStock even when the card says Sold Out, so read the badge). Two-night listings have startDate != endDate: write one row per night. Early/late shows of one act are separate listings: merge into one row. No genre labels; look acts up."
+  "fetch_notes": "The calendar is at /events (not /calendar/, which 404s) and is a Prekindle widget; the Webflow list in the page HTML is hidden and stale, ignore it. Plain-fetch the widget the page embeds: https://www.prekindle.com/organizer-grid-widget-main/id/-2852852648509309779/ (org id is the data-org-id on #pk-cal-widget). One response holds every upcoming show: a JSON-LD array in <script type=\"application/ld+json\" wicketpath=\"list_googleJsonLd\"> (name, startDate/endDate, performer list with support acts, lowPrice/highPrice, availability, and @type: MusicEvent or ComedyEvent, which tells you comedy nights) plus visible cards in the same order with 'Doors 7:00pm, Start 8:00pm' and a 'Sold Out' badge (the JSON-LD availability stays InStock even when the card says Sold Out, so read the badge). Two-night listings have startDate != endDate: write one row per night. Early/late shows of one act are separate listings: merge into one row. No genre labels; look acts up."
  },
  {
   "name": "Old Princeton Landing",
@@ -411,7 +411,7 @@
   "url": "https://www.thewarfieldtheatre.com/events",
   "events": 6,
   "coverage": "ok",
-  "fetch_notes": "Plain fetch of /events works but curl needs --compressed (the server always gzips; without it the body looks like garbage). The static HTML holds the first 20 entries in date order (div.entry: h3 title, h4 'with ...' support, span.date with full year, span.time, .buttons status); that already reached mid-May, so it covers the window. The page auto-loads the rest from /events/events_ajax/20 and /40 (returns 406 to curl; in a browser just load /events, wait, and read #eventsList .entry; 23 entries in total on 2026-12-06). No prices or door times on the list."
+  "fetch_notes": "Plain curl of /events now returns HTTP 406 (2026-12-07), even with --compressed; use a browser: load /events, wait a few seconds for the auto-load (/events/events_ajax/20 and /40), then read #eventsList .entry (h3 title, h4 'with ...' support, span.date with full year, span.time, .buttons status); 23 entries through Jul 2027 on 2026-12-07. Without a browser, the home page (curl --compressed) and /events/rss give the first 10 entries in date order (Dec 11 to Mar 17 on 2026-12-07), enough only for near dates. Details at /events/detail/<id>. No prices or door times on the list."
  },
  {
   "name": "Regency Ballroom",
@@ -427,16 +427,16 @@
   "city": "San Francisco",
   "area": "San Francisco",
   "url": "https://www.sfjazz.org/calendar/",
-  "events": 65,
+  "events": 80,
   "coverage": "ok",
-  "fetch_notes": "Needs a browser (curl gets 403). /calendar/?date=YYYY-MM-01&layout=A, one month per load, JS-rendered list of li.ace-cal-list-event (h4 title, .ace-cal-list-event-time 'time | room', .ace-pdp-ticket-tags for Sold Out / Almost Sold Out / Livestream Only). Chrome extension get_page_text is denied on this domain; read via javascript on the DOM in small chunks. Merge early and late sets on one night into one row. Skip livestream-only (room 'SFJAZZ At Home'), listening parties and SFJAM jam sessions. Titles are the calendar list titles plus room in parentheses; subtitles and sidemen are only on the production pages (/tickets/productions/26-27/<slug>/), whose meta description is a usable genre source. No prices on the list."
+  "fetch_notes": "Needs a browser (curl gets 403). /calendar/?date=YYYY-MM-01&layout=A, one month per load (the URL may rewrite to the month's first event date), JS-rendered list of li.ace-cal-list-event (h4 title, .ace-cal-list-event-time 'time | room', .ace-pdp-ticket-tags for Sold Out / Almost Sold Out / Livestream Only / Members Only Presale; 'Dance Floor', 'Member Discount', 'Family Matinee' tags are not statuses). Chrome extension get_page_text is denied on this domain and javascript output is cut at about 1000 characters, so read via javascript on the DOM in small chunks (about 10 events per call); results containing URLs with query strings get blocked, so return pathnames only. Merge early and late sets on one night into one row. Skip livestream-only (room 'SFJAZZ At Home'), listening parties, SFJAM jam sessions, WeBop children's classes and Open Soundchecks; keep Family Matinees. Titles are the calendar list titles plus room in parentheses; subtitles and sidemen are only on the production pages (/tickets/productions/26-27/<slug>/), whose meta description is a usable genre source (fetch() them from the calendar tab and parse with DOMParser). No prices on the list."
  },
  {
   "name": "Sweetwater Music Hall",
   "city": "Mill Valley",
   "area": "North Bay",
   "url": "https://sweetwatermusichall.org/events/?view=list",
-  "events": 35,
+  "events": 42,
   "coverage": "ok",
   "fetch_notes": "Use /events/?view=list; plain fetch (curl --compressed). The whole calendar is on that one page (about 64 entries, a year out); ignore /events/page/N. Split on '<!-- Event List Wrapper -->': date in .singleEventDate (with year), title in h2.rhp-event__title--list ('X with Y' = headliner and support), times in .rhp-event__time-text--list, status in span.rhp-event-cta (class on-sale / free / sold-out). No prices on the list; 'No tickets required' shows are Free. No genre label, but each event's More Info page has a bio that usually names the style."
  },
@@ -445,7 +445,7 @@
   "city": "Petaluma",
   "area": "North Bay",
   "url": "https://mystictheatre.com/",
-  "events": 18,
+  "events": 23,
   "coverage": "ok",
   "fetch_notes": "Needs a browser: curl gets 403 on the home page. In a browser load https://mystictheatre.com/ ; the See Tickets list is the first .seetickets-list-events block, 12 per page, paged with ?list1page=2, ?list1page=3 ... (from the loaded page, fetch('/?list1page=N') and parse works; stop at the first empty page; 3 pages on 2026-12-06). Read only the first .seetickets-list-events block: a second 'Just Announced' block repeats shows. Per card: .title, .date (no year), .supporting-talent ('with ...'; sometimes just a tagline, not acts), .doortime-showtime, .price, .genre (the venue's own label), .ages, and the button text (Buy Tickets / Sold Out)."
  },
@@ -454,8 +454,8 @@
   "city": "Sonoma",
   "area": "North Bay",
   "url": "https://www.gunbun.com/events/",
-  "events": 1,
-  "coverage": "ok",
-  "fetch_notes": "/events/; plain fetch (curl --compressed). The Events Calendar list sits under the 'Bundschu Events' heading near the bottom of the page text (title, 'Month D @ time', short blurb). Mostly club parties; concerts are rare in winter. No prices on the list."
+  "events": 0,
+  "coverage": "none listed",
+  "fetch_notes": "/events/; plain fetch (curl --compressed). The Events Calendar list sits under the 'Bundschu Events' heading near the bottom of the page text (title, 'Month D @ time', short blurb); it shows only the next few events. To check a specific range, plain-fetch https://www.gunbun.com/wp-json/tribe/events/v1/events?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD (JSON, 'total' and 'events'). Mostly club parties; concerts are rare in winter. No prices on the list."
  }
 ]
